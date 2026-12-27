@@ -11498,5 +11498,88 @@ document.addEventListener('contextmenu',function(e){
 },true);
 }catch(err){}})();
 </script>
+<style>
+html.sby-di-pilih-stasiun #btn-scroll-pilih{display:none}
+</style>
+<script>
+(function(){try{
+var btn=document.getElementById('btn-scroll-pilih');
+var group=document.getElementById('fab-actions-group');
+if(!btn||!group)return;
+var hidden=null,raf=0,token=0,anim=null;
+function gapPx(){
+  var g=parseFloat(getComputedStyle(group).rowGap);
+  if(!isFinite(g))g=parseFloat(getComputedStyle(group).gap);
+  return isFinite(g)?g:0;
+}
+function stopAnim(){
+  token++;
+  if(anim){try{anim.cancel();}catch(e){}anim=null;}
+  btn.style.overflow='';
+}
+function setHidden(next,instant){
+  if(hidden===next)return;
+  var first=hidden===null;
+  hidden=next;
+  stopAnim();
+  var my=token;
+  var collapsed=group.classList.contains('is-collapsed');
+  if(first||instant||collapsed||!btn.animate){
+    document.documentElement.classList.toggle('sby-di-pilih-stasiun',next);
+    return;
+  }
+  if(next){
+    document.documentElement.classList.remove('sby-di-pilih-stasiun');
+    var h=btn.offsetHeight,gap=gapPx();
+    btn.style.overflow='hidden';
+    anim=btn.animate([
+      {height:h+'px',minHeight:h+'px',marginBottom:'0px',opacity:'1',transform:'translateX(0)'},
+      {height:'0px',minHeight:'0px',marginBottom:(-gap)+'px',opacity:'0',transform:'translateX(32px)'}
+    ],{duration:320,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+    anim.onfinish=function(){
+      if(my!==token)return;
+      document.documentElement.classList.add('sby-di-pilih-stasiun');
+      stopAnim();
+    };
+  }else{
+    document.documentElement.classList.remove('sby-di-pilih-stasiun');
+    var h2=btn.offsetHeight,gap2=gapPx();
+    btn.style.overflow='hidden';
+    anim=btn.animate([
+      {height:'0px',minHeight:'0px',marginBottom:(-gap2)+'px',opacity:'0',transform:'translateX(32px)'},
+      {height:h2+'px',minHeight:h2+'px',marginBottom:'0px',opacity:'1',transform:'translateX(0)'}
+    ],{duration:320,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+    anim.onfinish=function(){
+      if(my!==token)return;
+      stopAnim();
+    };
+  }
+}
+function check(){
+  raf=0;
+  var sec=document.getElementById('pilih-stasiun');
+  if(!sec)return false;
+  var r=sec.getBoundingClientRect();
+  var mid=(window.innerHeight||document.documentElement.clientHeight||0)/2;
+  setHidden(r.top<=mid&&r.bottom>mid,false);
+  return true;
+}
+function queue(){
+  if(!raf)raf=requestAnimationFrame(check);
+}
+window.addEventListener('scroll',queue,{passive:true});
+window.addEventListener('resize',queue);
+window.addEventListener('orientationchange',queue);
+window.addEventListener('load',queue);
+window.addEventListener('pageshow',queue);
+check();
+var tries=0;
+var iv=setInterval(function(){
+  tries++;
+  check();
+  if(tries>=25)clearInterval(iv);
+},200);
+}catch(err){}})();
+</script>
 </body>
 </html>
