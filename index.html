@@ -10546,13 +10546,141 @@ function showFavToast(msg){
     toast._t=setTimeout(function(){toast.classList.remove('is-show');},2200);
   }catch(e){}
 }
+var favUndoStack=[];
+var favUndoPress=null;
+var favUndoSuppressUntil=0;
+var favUndoWatchTimer=0;
+function favUndoSettledEl(el){
+  try{
+    if(!el)return false;
+    var r=el.getBoundingClientRect();
+    var snapTop=16;
+    try{
+      var sp=parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop);
+      if(isFinite(sp))snapTop=sp;
+    }catch(e){}
+    return Math.abs(r.top-snapTop)<=48&&r.bottom>window.innerHeight*0.5&&Date.now()-(window.__sbyLastPageScrollAt||0)>80;
+  }catch(e){return false;}
+}
+function favUndoOtherSettled(){
+  try{
+    if(window.__sbySectionSettled&&window.__sbySectionSettled('papan-kedatangan'))return true;
+    var head=document.querySelector('main > section:not(#pilih-stasiun):not(#papan-kedatangan):not([data-sby-header-placeholder])');
+    return favUndoSettledEl(head);
+  }catch(e){return false;}
+}
+function favUndoWatchStop(){
+  if(favUndoWatchTimer){clearInterval(favUndoWatchTimer);favUndoWatchTimer=0;}
+}
+function favUndoWatchTick(){
+  if(!favUndoStack.length){favUndoWatchStop();return;}
+  if(favUndoOtherSettled()){
+    favUndoStack=[];
+    favUndoWatchStop();
+  }
+}
+function favUndoWatchStart(){
+  if(!favUndoWatchTimer&&favUndoStack.length)favUndoWatchTimer=setInterval(favUndoWatchTick,100);
+}
+function favUndoDo(){
+  try{
+    while(favUndoStack.length&&window.__sbyFavoriteHas&&window.__sbyFavoriteHas(favUndoStack[favUndoStack.length-1].code))favUndoStack.pop();
+    if(!favUndoStack.length){favUndoWatchStop();return false;}
+    var item=favUndoStack[favUndoStack.length-1];
+    var cur=window.__sbyFavorites?window.__sbyFavorites():[];
+    var idx=Math.max(0,Math.min(item.index,cur.length));
+    var desired=cur.slice();
+    desired.splice(idx,0,item.code);
+    var res=window.__sbyFavoriteToggle?window.__sbyFavoriteToggle(item.code):null;
+    if(!res||!res.added)return false;
+    favUndoStack.pop();
+    if(window.__sbyFavoritesSetOrder)window.__sbyFavoritesSetOrder(desired);
+    stampCards();
+    var card=document.querySelector('#pilih-stasiun button.station-card[data-code="'+item.code+'"]');
+    if(card){
+      try{
+        card.classList.remove('sby-fav-pop');
+        void card.offsetWidth;
+        card.classList.add('sby-fav-pop');
+        setTimeout(function(){try{card.classList.remove('sby-fav-pop');}catch(e){}},360);
+      }catch(e){}
+    }
+    var nm=(window.__SBY_STATION_NAMES&&window.__SBY_STATION_NAMES[item.code])||item.code;
+    showFavToast(nm+' dikembalikan ke Favorit');
+    updatePill();
+    nudgeIndicator();
+    if(!favUndoStack.length)favUndoWatchStop();
+    return true;
+  }catch(e){return false;}
+}
+function favUndoEmptyTarget(t){
+  try{
+    if(!t||!t.closest)return false;
+    var sec=document.getElementById('pilih-stasiun');
+    if(!sec||!sec.contains(t))return false;
+    if(t.closest('button,a,input,select,textarea,[role="button"],.sby-fav-drag-handle,h1,h2,h3,.auto-scroll-desc'))return false;
+    return true;
+  }catch(e){return false;}
+}
+function favUndoPressClear(){
+  if(favUndoPress&&favUndoPress.timer)clearTimeout(favUndoPress.timer);
+  favUndoPress=null;
+}
+document.addEventListener('pointerdown',function(e){
+  try{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    if(favUndoPress||!favUndoStack.length)return;
+    if(!favUndoEmptyTarget(e.target))return;
+    if(!(window.__sbySectionSettled&&window.__sbySectionSettled('pilih-stasiun')))return;
+    var id=e.pointerId;
+    favUndoPress={id:id,x:e.clientX,y:e.clientY,timer:0};
+    favUndoPress.timer=setTimeout(function(){
+      if(!favUndoPress||favUndoPress.id!==id)return;
+      favUndoSuppressUntil=Date.now()+900;
+      if(window.__sbySectionSettled&&window.__sbySectionSettled('pilih-stasiun'))favUndoDo();
+    },500);
+  }catch(err){}
+},true);
+document.addEventListener('pointermove',function(e){
+  try{
+    if(!favUndoPress||e.pointerId!==favUndoPress.id)return;
+    if(Math.abs(e.clientX-favUndoPress.x)>10||Math.abs(e.clientY-favUndoPress.y)>10)favUndoPressClear();
+  }catch(err){}
+},{passive:true,capture:true});
+document.addEventListener('pointerup',function(e){
+  try{
+    if(favUndoPress&&e.pointerId===favUndoPress.id)favUndoPressClear();
+  }catch(err){}
+},true);
+document.addEventListener('pointercancel',function(e){
+  try{
+    if(favUndoPress&&e.pointerId===favUndoPress.id)favUndoPressClear();
+  }catch(err){}
+},{passive:true,capture:true});
+document.addEventListener('contextmenu',function(e){
+  try{
+    if((favUndoPress||Date.now()<favUndoSuppressUntil)&&favUndoEmptyTarget(e.target)){
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }catch(err){}
+},true);
 function favToggleDone(code,card){
   try{
     if(card&&card._sbyLpT){clearTimeout(card._sbyLpT);card._sbyLpT=0;}
     if(card)card.dataset.sbyLongPress='1';
   }catch(e){}
+  var favBefore=window.__sbyFavorites?window.__sbyFavorites():[];
+  var favBeforeIdx=favBefore.indexOf(code);
   var res=window.__sbyFavoriteToggle?window.__sbyFavoriteToggle(code):null;
   if(!res)return;
+  if(res.added){
+    favUndoStack=favUndoStack.filter(function(it){return it.code!==code;});
+    if(!favUndoStack.length)favUndoWatchStop();
+  }else if(favBeforeIdx!==-1){
+    favUndoStack.push({code:code,index:favBeforeIdx});
+    favUndoWatchStart();
+  }
   stampCards();
   if(card){
     try{
@@ -10950,6 +11078,8 @@ function buildSheet(){
       var activeRegion=window.__sbyRegionCurrent?window.__sbyRegionCurrent():null;
       var cur=currentStation();
       if(window.__sbyFavoritesReset)window.__sbyFavoritesReset();
+      favUndoStack=[];
+      favUndoWatchStop();
       stampCards();
       if(id){
         applyRegion(id,true);
