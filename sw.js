@@ -1,6 +1,6 @@
 // Papan Kedatangan - Service Worker
 // Ganti CACHE tiap rilis, misal fix1 -> fix2
-const CACHE = 'papan-kedatangan-v-28des2026-fix177';
+const CACHE = 'papan-kedatangan-v-28des2026-fix181';
 const CORE = ['./', './index.html', './manifest.json'];
 const ASSETS = [
   './icon-180.png',
