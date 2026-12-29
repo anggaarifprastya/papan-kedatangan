@@ -11864,7 +11864,7 @@ html.dark:not(#__sby) #pilih-stasiun .auto-scroll-toggle,
 html[data-theme="dark"]:not(#__sby) #papan-100 .p100-pill-segera,
 html.dark:not(#__sby) #papan-100 .p100-pill-segera{background:#1E293B}
 html:not(#__sby) #pilih-stasiun .auto-scroll-toggle[data-on="true"],
-html:not(#__sby) #papan-100 .p100-pill-segera[data-on="true"]{font-weight:800;letter-spacing:.05em;animation:sby-toggle-ring 1.6s ease-out infinite;will-change:box-shadow}
+html:not(#__sby) #papan-100 .p100-pill-segera[data-on="true"]{font-weight:800;letter-spacing:.05em;animation:sby-toggle-ring 3s ease-out infinite;will-change:box-shadow}
 html:not(#__sby) #pilih-stasiun .auto-scroll-toggle .auto-scroll-toggle-label,
 html:not(#__sby) #papan-100 .p100-pill-segera .p100-segera-label{width:auto;flex:none;position:relative;z-index:2;letter-spacing:inherit;transition:color .25s ease}
 html:not(#__sby) #pilih-stasiun .auto-scroll-toggle .auto-scroll-toggle-fill,
@@ -11878,9 +11878,9 @@ html:not(#__sby) #papan-100 .p100-pill-segera::before{-webkit-mask-image:url("da
 html:not(#__sby) #pilih-stasiun .auto-scroll-toggle[data-on="true"]::before,
 html:not(#__sby) #papan-100 .p100-pill-segera[data-on="true"]::before{transform:rotateY(360deg)}
 html:not(#__sby) #pilih-stasiun .auto-scroll-toggle[data-on="true"]::after,
-html:not(#__sby) #papan-100 .p100-pill-segera[data-on="true"]::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;z-index:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);pointer-events:none;animation:sby-toggle-shimmer 2.6s ease-in-out infinite;will-change:transform}
-@keyframes sby-toggle-ring{0%{box-shadow:0 0 0 0 var(--sby-toggle-ring,rgba(78,125,210,.45))}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@keyframes sby-toggle-shimmer{from{transform:translateX(-140%) skewX(-18deg)}to{transform:translateX(260%) skewX(-18deg)}}
+html:not(#__sby) #papan-100 .p100-pill-segera[data-on="true"]::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;z-index:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);pointer-events:none;animation:sby-toggle-shimmer 5s ease-in-out infinite;will-change:transform}
+@keyframes sby-toggle-ring{0%{box-shadow:0 0 0 0 var(--sby-toggle-ring,rgba(78,125,210,.45))}37.33%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 9px transparent}}
+@keyframes sby-toggle-shimmer{0%{transform:translateX(-140%) skewX(-18deg)}52%{transform:translateX(260%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
 html:not(#__sby) body #papan-100 .p100-total-num-spin{animation:sby-total-num-spin .55s ease}
 @keyframes sby-total-num-spin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
 html:not(#__sby) body #pilih-stasiun .auto-scroll-desc{font-size:14px}
