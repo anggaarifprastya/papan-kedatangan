@@ -135,8 +135,8 @@ html[data-sby-region="mataraman"] .station-card[data-code]:not([data-code="SBO"]
 html[data-sby-region="jember"] .station-card[data-code]:not([data-code="TGL"]):not([data-code="RBP"]):not([data-code="JR"]):not([data-code="KLT"]),html[data-sby-region="jember"] .sby-stasiun-card[data-code]:not([data-code="TGL"]):not([data-code="RBP"]):not([data-code="JR"]):not([data-code="KLT"]){display:none}
 html[data-sby-region="banyuwangi"] .station-card[data-code]:not([data-code="KBR"]):not([data-code="GLM"]):not([data-code="SWD"]):not([data-code="KSL"]):not([data-code="TGR"]):not([data-code="RGP"]):not([data-code="BWI"]):not([data-code="AGO"]):not([data-code="KTG"]),html[data-sby-region="banyuwangi"] .sby-stasiun-card[data-code]:not([data-code="KBR"]):not([data-code="GLM"]):not([data-code="SWD"]):not([data-code="KSL"]):not([data-code="TGR"]):not([data-code="RGP"]):not([data-code="BWI"]):not([data-code="AGO"]):not([data-code="KTG"]){display:none}
 html[data-sby-region="tapal-kuda"] .station-card[data-code]:not([data-code="BG"]):not([data-code="PS"]):not([data-code="PB"]):not([data-code="KK"]):not([data-code="TGL"]):not([data-code="RBP"]):not([data-code="JR"]):not([data-code="KLT"]):not([data-code="KBR"]):not([data-code="GLM"]):not([data-code="SWD"]):not([data-code="KSL"]):not([data-code="TGR"]):not([data-code="RGP"]):not([data-code="BWI"]):not([data-code="AGO"]):not([data-code="KTG"]),html[data-sby-region="tapal-kuda"] .sby-stasiun-card[data-code]:not([data-code="BG"]):not([data-code="PS"]):not([data-code="PB"]):not([data-code="KK"]):not([data-code="TGL"]):not([data-code="RBP"]):not([data-code="JR"]):not([data-code="KLT"]):not([data-code="KBR"]):not([data-code="GLM"]):not([data-code="SWD"]):not([data-code="KSL"]):not([data-code="TGR"]):not([data-code="RGP"]):not([data-code="BWI"]):not([data-code="AGO"]):not([data-code="KTG"]){display:none}
-html body .sby-region-btn{align-self:flex-start;flex:0 0 auto;height:33px;min-height:33px;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;margin-top:-8px;margin-bottom:-8px;padding:8px 14px;border:1px solid var(--line-strong,#CBD5E1);border-radius:999px;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);font-family:inherit;font-size:13.5px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap}
-html body .sby-region-btn svg{flex:0 0 auto}#pilih-stasiun>div>*:not(.station-chain-wrap){flex:0 0 auto}html body #pilih-stasiun .auto-scroll-row{margin-top:-4.625px;margin-bottom:-12.03125px}
+html body .sby-region-btn{align-self:flex-start;flex:0 0 auto;height:33px;min-height:33px;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;margin-top:-8px;margin-bottom:-8px;padding:8px 5.5px 8px 14px;border:1px solid var(--line-strong,#CBD5E1);border-radius:999px;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);font-family:inherit;font-size:13.5px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap}
+html body .sby-region-btn svg{flex:0 0 auto;width:20px;height:20px;padding:2px;box-sizing:border-box;border-radius:50%;background:#64748B;color:#FFFFFF}#pilih-stasiun>div>*:not(.station-chain-wrap){flex:0 0 auto}html body #pilih-stasiun .auto-scroll-row{margin-top:-4.625px;margin-bottom:-12.03125px}
 #sby-region-overlay{position:fixed;inset:0;z-index:2147483647;background:rgba(2,6,23,.55);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
 #sby-region-overlay.is-open{opacity:1;visibility:visible;transition:opacity .28s ease}
 #sby-region-sheet{position:absolute;left:0;right:0;bottom:0;max-width:620px;margin:0 auto;background:var(--surface,#FFFFFF);color:var(--text,#0F172A);border-radius:20px 20px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box;transform:translateY(105%);transition:transform .32s cubic-bezier(.32,.72,.24,1);box-shadow:0 -12px 40px rgba(2,6,23,.28);font-family:inherit}
@@ -11818,6 +11818,21 @@ var iv=setInterval(function(){
       }
     }
   }
+  function paintRegionChevron(){
+    var btn=document.getElementById('sby-region-btn');
+    if(!btn)return;
+    var icon=btn.querySelector('svg');
+    if(!icon)return;
+    var rect=icon.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    var vh=window.innerHeight||document.documentElement.clientHeight||0;
+    if(vh&&(rect.bottom<-80||rect.top>vh+80))return;
+    var rgb=gradientRgbAt(rect.left+rect.width/2,rect.top+rect.height/2);
+    if(!rgb)return;
+    setStyle(icon,'background','rgb('+rgb.r+', '+rgb.g+', '+rgb.b+')');
+    var dark=document.documentElement.getAttribute('data-theme')==='dark'||document.documentElement.classList.contains('dark');
+    setStyle(icon,'color',dark?contrastColor(rgb):'#FFFFFF');
+  }
   function paintActiveStationCode(){
     var code=document.querySelector('#pilih-stasiun .station-card.is-active .station-code');
     if(!code)return;
@@ -11868,6 +11883,7 @@ var iv=setInterval(function(){
       }
       paintToggle(document.querySelector('.auto-scroll-toggle'),'.auto-scroll-toggle-fill','.auto-scroll-toggle-label');
       paintToggle(document.getElementById('p100-pill-visible'),'.p100-segera-fill','.p100-segera-label');
+      paintRegionChevron();
       paintActiveStationCode();
       if(!footerCopyEl||!footerCopyEl.isConnected||!footerUpdateEl||!footerUpdateEl.isConnected){
         footerCopyEl=null; footerUpdateEl=null;
