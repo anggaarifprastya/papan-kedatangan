@@ -230,6 +230,7 @@ window.__sbyRegionSet=function(id){var next=regionById(id)?id:null;if(next==='fa
 <style>
 html.sby-restore-pending{background:var(--bg,#F8FAFC)}
 html.sby-restore-pending body{opacity:0}
+html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-stasiun-floating,html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-filter-floating,html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-stasiun-floating-mini{visibility:hidden;pointer-events:none;transition:none}
 </style>
 <script>
 (function(){
@@ -255,6 +256,12 @@ html.sby-restore-pending body{opacity:0}
     }
     var restore=!!snap&&nav!=='reload';
     window.__sbyLastView={key:KEY,nav:nav,snap:snap,restore:restore};
+    if(snap&&snap.section==='papan'){
+      try{
+        document.documentElement.classList.add('sby-boot-bar-hold');
+        setTimeout(function(){try{document.documentElement.classList.remove('sby-boot-bar-hold');}catch(e){}},10000);
+      }catch(e){}
+    }
     if(!restore){
       if(snap&&snap.section==='pilih'){
         try{
@@ -2024,9 +2031,10 @@ html.sby-stasiun-floating-collapsed:not(#__sby) #floating-actions {
 html.sby-stasiun-floating-collapsed:not(#__sby) #root {
   padding-bottom: 90px;
 }
-html.sby-stasiun-floating-waiting:not(#__sby) #sby-stasiun-floating, html.sby-stasiun-floating-waiting:not(#__sby) #sby-filter-floating, html.sby-stasiun-floating-waiting:not(#__sby) #sby-stasiun-floating-mini {
+html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-stasiun-floating, html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-filter-floating, html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-stasiun-floating-mini {
   transform: translateY(135px) scaleY(.96);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 html.sby-stasiun-floating-waiting:not(#__sby) #floating-actions {
@@ -2048,11 +2056,11 @@ html.sby-stasiun-floating-open:not(#__sby) #floating-actions {
 html.sby-stasiun-floating-open:not(#__sby) #root {
   padding-bottom: 90px;
 }
-html.sby-stasiun-floating-waiting:not(#__sby) #sby-stasiun-floating, html.sby-stasiun-floating-waiting:not(#__sby) #sby-filter-floating, html.sby-stasiun-floating-waiting:not(#__sby) #sby-stasiun-floating-mini {
-  transition: transform .55s cubic-bezier(.5,0,.75,0), opacity .45s ease;
+html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-stasiun-floating, html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-filter-floating, html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-stasiun-floating-mini {
+  transition: transform .55s cubic-bezier(.5,0,.75,0), opacity .45s ease, visibility 0s linear .55s;
 }
 html.sby-stasiun-floating-shown:not(#__sby) #sby-stasiun-floating, html.sby-stasiun-floating-shown:not(#__sby) #sby-filter-floating, html.sby-stasiun-floating-shown:not(#__sby) #sby-stasiun-floating-mini {
-  transition: transform .65s cubic-bezier(.34,1.56,.64,1), opacity .5s ease;
+  transition: transform .65s cubic-bezier(.34,1.56,.64,1), opacity .5s ease, visibility 0s linear 0s;
 }
 html.sby-stasiun-floating-shown:not(#__sby) #sby-stasiun-floating, html.sby-stasiun-floating-shown:not(#__sby) #sby-filter-floating {
   box-shadow: 0 -10px 28px rgba(0,0,0,.18), 0 4px 16px rgba(0,0,0,.10);
@@ -2120,6 +2128,13 @@ html.sby-mode-filter:not(.sby-stasiun-floating-collapsed):not(#__sby) #sby-filte
 html.sby-stasiun-floating-collapsed:not(#__sby) #sby-stasiun-floating-mini {
     display: flex; visibility: visible;
   }}
+@media (orientation: portrait) and (pointer: fine),
+       (orientation: portrait) and (hover: hover),
+       (orientation: portrait) and (min-width: 700px){
+html.sby-bars-ready.sby-stasiun-floating-waiting:not(.sby-stasiun-floating-collapsed):not(.sby-mode-filter):not(#__sby):not(#__sby) #sby-stasiun-floating{visibility:visible;opacity:1;pointer-events:auto;transform:none}
+html.sby-bars-ready.sby-stasiun-floating-waiting.sby-mode-filter:not(.sby-stasiun-floating-collapsed):not(#__sby):not(#__sby) #sby-filter-floating{visibility:visible;opacity:1;pointer-events:auto;transform:none}
+html.sby-bars-ready.sby-stasiun-floating-waiting.sby-stasiun-floating-collapsed:not(#__sby):not(#__sby) #sby-stasiun-floating-mini{visibility:visible;opacity:1;pointer-events:auto;transform:none}
+}
 @media (prefers-reduced-motion: reduce){#sby-stasiun-floating,
   #sby-filter-floating,
   #sby-stasiun-floating-mini,
@@ -2887,6 +2902,20 @@ html[data-theme="dark"] main>section:first-child,html.dark main>section:first-ch
  main>section:first-child{--sby-header-prastya-size:34px}
 }
 </style>
+<style>
+#sby-header-placeholder{position:absolute;top:0;left:0;right:0;z-index:1}
+#sby-header-placeholder .sby-pilih-placeholder{margin:16px auto 0}
+#sby-header-placeholder .sby-pilih-placeholder>div{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);overflow:hidden;padding:29px 22px 22px;box-sizing:border-box;height:680px;min-height:680px;max-height:680px}
+#sby-header-placeholder .sby-pilih-placeholder>div::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:calc(4mm + 10px);height:1.5mm;background:#D1D5DB;border-radius:999px;pointer-events:none;z-index:3}
+html[data-theme="dark"] #sby-header-placeholder .sby-pilih-placeholder>div,html.dark #sby-header-placeholder .sby-pilih-placeholder>div{box-shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.4)}
+@media (min-width:640px){#sby-header-placeholder .sby-pilih-placeholder>div{padding-top:31px}}
+@media (orientation:portrait) and (max-width:639px){
+html:not(#__sby){--sby-frame-h:calc(100vh - 114px - var(--safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+@supports (height:100svh){html:not(#__sby){--sby-frame-h:calc(100svh - 114px - var(--safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+html:not(#__sby) main{padding-top:calc(16px + var(--safe-area-inset-top,0px))}
+html:not(#__sby) main>section:first-child,html:not(#__sby) #pilih-stasiun>div,html:not(#__sby) body #papan-100#papan-100,html:not(#__sby) .sby-pilih-placeholder>div{height:var(--sby-frame-h);min-height:var(--sby-frame-h);max-height:var(--sby-frame-h)}
+}
+</style>
 </head>
 <body>
 <script>
@@ -2899,7 +2928,7 @@ html[data-theme="dark"] main>section:first-child,html.dark main>section:first-ch
       Website ini membutuhkan JavaScript untuk menampilkan jadwal. Aktifkan JavaScript di browser kamu.
     </div>
   </noscript>
-  <div id="sby-header-placeholder"><main class="max-w-[1120px] mx-auto px-4 sm:px-6 pb-12 pt-[0px] sm:pt-[0px] space-y-6"><section data-sby-header-placeholder="1" class="relative rounded-[16px] border" style="background-color:var(--surface);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,0.04), 0 4px 20px rgba(15,23,42,0.04);color:var(--text)"><div class="sby-header-inner flex flex-col gap-[12px]" style="padding:var(--sby-header-pad,28px 22px 20px)"><div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-6"><div class="sby-header-content min-w-0 flex-1"><h1 class="sby-header-title mt-[29.2px] leading-normal tracking-[-0.03em] text-left" style="margin-top:var(--sby-header-title-margin-top,26.2px);text-align:left;width:var(--sby-header-title-width,min(480px,100%));padding-left:var(--sby-header-title-pad-left,calc((min(480px,100%) - 215px)/2));box-sizing:border-box;color:var(--sby-header-ink,var(--text));font-family:'Gloock',serif;font-size:var(--sby-header-title-size,26.4px);font-weight:400;letter-spacing:-0.03em;line-height:var(--sby-header-title-line-height,1.1);white-space:var(--sby-header-title-white-space,normal);overflow-wrap:break-word"><span style="color:var(--sby-header-ink,var(--text))">Papan</span> <span style="color:var(--sby-header-ink,var(--text))">Kedatangan</span> <br class="sby-header-title-break"><span style="color:var(--sby-header-ink,var(--text))">Kereta</span> <span style="color:var(--sby-header-ink,var(--text))">Api</span></h1><div class="sby-header-jawa-timur" style="margin-top:var(--sby-header-jawa-margin-top,0px);width:var(--sby-header-jawa-width,min(480px,100%));padding-left:var(--sby-header-jawa-pad-left,calc((min(480px,100%) - 215px)/2));box-sizing:border-box;text-align:var(--sby-header-jawa-align,left);color:var(--sby-header-ink,var(--text));font-family:var(--sby-header-jawa-font,'Gloock',serif);font-size:var(--sby-header-jawa-size,26.4px);font-weight:400;letter-spacing:-0.03em;line-height:var(--sby-header-jawa-line-height,1.1)">Jawa Timur</div><div class="sby-header-gapeka-block"><div class="sby-header-gapeka-grid"><span class="sby-header-bar sby-header-bar-cyan" aria-hidden="true"></span><span class="sby-header-bar sby-header-bar-orange" aria-hidden="true"></span><span class="sby-header-bar sby-header-bar-yellow" aria-hidden="true"></span><div class="sby-header-gapeka-col"><div class="sby-header-prompt sby-header-prompt-top">GAPEKA</div><div class="sby-header-region-list">BOJONEGORO<br>LAMONGAN<br>GRESIK<br>SIDOARJO<br>KOTA SURABAYA<br>SURABAYA RAYA<br>PASURUAN RAYA<br>MALANG RAYA<br>BLITAR RAYA<br>TULUNGAGUNG</div></div><div class="sby-header-gapeka-col"><div class="sby-header-region-list sby-header-region-list-right">KEDIRI RAYA<br>JOMBANG<br>NGANJUK<br>MADIUN RAYA<br>JEMBER<br>BANYUWANGI<br>GERBANGKERTOSUSILA<br>MATARAMAN<br>TAPAL KUDA</div><div class="sby-header-prompt sby-header-prompt-bottom">2026</div></div></div></div><div class="sby-header-prastya-text" style="position:absolute;right:var(--sby-header-prastya-right,32px);bottom:var(--sby-header-prastya-bottom,30px);margin-top:0;margin-bottom:0;text-align:right;width:100%;color:var(--text);font-family:'GOODGIRL';font-size:var(--sby-header-prastya-size,26px);line-height:1.2;padding-right:0;box-sizing:border-box">PRA<br>STY</div></div></div></div></section></main></div><script>(function(){try{function align(){try{var g=document.querySelector('#sby-header-placeholder .sby-header-stasiun-grid');if(!g)return;var gr=g.getBoundingClientRect();if(!gr||!gr.width)return;var size=Math.round(gr.width*2)/2+'px '+Math.round(gr.height*2)/2+'px';var pills=g.querySelectorAll('.sby-header-pill');pills.forEach(function(p){var r=p.getBoundingClientRect();var offX=Math.round((r.left-gr.left)*2)/2;var offY=Math.round((r.top-gr.top)*2)/2;var pos=(-offX)+'px '+(-offY)+'px';if(p.style.backgroundSize!==size)p.style.backgroundSize=size;if(p.style.backgroundPosition!==pos)p.style.backgroundPosition=pos;});}catch(e){}}align();if(document.fonts&&document.fonts.ready){try{document.fonts.ready.then(align);}catch(e){}}setTimeout(align,50);setTimeout(align,300);}catch(e){}})();</script><div id="root"></div>
+  <div id="sby-header-placeholder"><main class="max-w-[1120px] mx-auto px-4 sm:px-6 pb-12 pt-[0px] sm:pt-[0px] space-y-6"><section data-sby-header-placeholder="1" class="relative rounded-[16px] border" style="background-color:var(--surface);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,0.04), 0 4px 20px rgba(15,23,42,0.04);color:var(--text)"><div class="sby-header-inner flex flex-col gap-[12px]" style="padding:var(--sby-header-pad,28px 22px 20px)"><div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-6"><div class="sby-header-content min-w-0 flex-1"><h1 class="sby-header-title mt-[29.2px] leading-normal tracking-[-0.03em] text-left" style="margin-top:var(--sby-header-title-margin-top,26.2px);text-align:left;width:var(--sby-header-title-width,min(480px,100%));padding-left:var(--sby-header-title-pad-left,calc((min(480px,100%) - 215px)/2));box-sizing:border-box;color:var(--sby-header-ink,var(--text));font-family:'Gloock',serif;font-size:var(--sby-header-title-size,26.4px);font-weight:400;letter-spacing:-0.03em;line-height:var(--sby-header-title-line-height,1.1);white-space:var(--sby-header-title-white-space,normal);overflow-wrap:break-word"><span style="color:var(--sby-header-ink,var(--text))">Papan</span> <span style="color:var(--sby-header-ink,var(--text))">Kedatangan</span> <br class="sby-header-title-break"><span style="color:var(--sby-header-ink,var(--text))">Kereta</span> <span style="color:var(--sby-header-ink,var(--text))">Api</span></h1><div class="sby-header-jawa-timur" style="margin-top:var(--sby-header-jawa-margin-top,0px);width:var(--sby-header-jawa-width,min(480px,100%));padding-left:var(--sby-header-jawa-pad-left,calc((min(480px,100%) - 215px)/2));box-sizing:border-box;text-align:var(--sby-header-jawa-align,left);color:var(--sby-header-ink,var(--text));font-family:var(--sby-header-jawa-font,'Gloock',serif);font-size:var(--sby-header-jawa-size,26.4px);font-weight:400;letter-spacing:-0.03em;line-height:var(--sby-header-jawa-line-height,1.1)">Jawa Timur</div><div class="sby-header-gapeka-block"><div class="sby-header-gapeka-grid"><span class="sby-header-bar sby-header-bar-cyan" aria-hidden="true"></span><span class="sby-header-bar sby-header-bar-orange" aria-hidden="true"></span><span class="sby-header-bar sby-header-bar-yellow" aria-hidden="true"></span><div class="sby-header-gapeka-col"><div class="sby-header-prompt sby-header-prompt-top">GAPEKA</div><div class="sby-header-region-list">BOJONEGORO<br>LAMONGAN<br>GRESIK<br>SIDOARJO<br>KOTA SURABAYA<br>SURABAYA RAYA<br>PASURUAN RAYA<br>MALANG RAYA<br>BLITAR RAYA<br>TULUNGAGUNG</div></div><div class="sby-header-gapeka-col"><div class="sby-header-region-list sby-header-region-list-right">KEDIRI RAYA<br>JOMBANG<br>NGANJUK<br>MADIUN RAYA<br>JEMBER<br>BANYUWANGI<br>GERBANGKERTOSUSILA<br>MATARAMAN<br>TAPAL KUDA</div><div class="sby-header-prompt sby-header-prompt-bottom">2026</div></div></div></div><div class="sby-header-prastya-text" style="position:absolute;right:var(--sby-header-prastya-right,32px);bottom:var(--sby-header-prastya-bottom,30px);margin-top:0;margin-bottom:0;text-align:right;width:100%;color:var(--text);font-family:'GOODGIRL';font-size:var(--sby-header-prastya-size,26px);line-height:1.2;padding-right:0;box-sizing:border-box">PRA<br>STY</div></div></div></div></section><section aria-hidden="true" class="sby-pilih-placeholder"><div><div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px"><div style="min-width:0"><h2 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-0.04em;line-height:1;color:var(--text);font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif">Pilih<br>Stasiun</h2></div><div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><span style="width:28px;height:28px;min-width:28px;min-height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--text)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></span></div></div></div></section></main></div><script>(function(){try{function align(){try{var g=document.querySelector('#sby-header-placeholder .sby-header-stasiun-grid');if(!g)return;var gr=g.getBoundingClientRect();if(!gr||!gr.width)return;var size=Math.round(gr.width*2)/2+'px '+Math.round(gr.height*2)/2+'px';var pills=g.querySelectorAll('.sby-header-pill');pills.forEach(function(p){var r=p.getBoundingClientRect();var offX=Math.round((r.left-gr.left)*2)/2;var offY=Math.round((r.top-gr.top)*2)/2;var pos=(-offX)+'px '+(-offY)+'px';if(p.style.backgroundSize!==size)p.style.backgroundSize=size;if(p.style.backgroundPosition!==pos)p.style.backgroundPosition=pos;});}catch(e){}}align();if(document.fonts&&document.fonts.ready){try{document.fonts.ready.then(align);}catch(e){}}setTimeout(align,50);setTimeout(align,300);}catch(e){}})();</script><div id="root"></div>
   <script>
 
 (function () {
@@ -10092,6 +10121,32 @@ try{ window.__sbySectionSettled=function(id){ try{ var sec=document.getElementBy
         return !list.length||vis===list.length;
       }catch(e){return true;}
     }
+    function barReady(){
+      try{
+        if(!snap||snap.section!=='papan')return true;
+        var html=document.documentElement;
+        if(!html.classList.contains('sby-bars-ready'))return false;
+        if(!document.body||!document.body.classList.contains('sby-header-ready'))return false;
+        var track=document.getElementById('sby-stasiun-track');
+        if(!track||track.children.length<2)return false;
+        var papan=document.getElementById('papan-100');
+        if(!papan)return false;
+        var rect=papan.getBoundingClientRect();
+        if(rect.height<100)return false;
+        var list=document.getElementById('p100-list');
+        if(!list||!list.children.length)return false;
+        if(rect.bottom<=0||rect.top>=(window.innerHeight||0))return true;
+        if(html.classList.contains('sby-stasiun-floating-waiting'))return false;
+        if(!html.classList.contains('sby-stasiun-floating-shown'))return false;
+        return Math.abs(rect.top-16-safeTop())<=48;
+      }catch(e){return true;}
+    }
+    function releaseBoot(){
+      try{
+        document.documentElement.classList.remove('sby-restore-pending');
+        document.documentElement.classList.remove('sby-boot-bar-hold');
+      }catch(e){}
+    }
     if(restoring){
       var tries=0;
       var cancelRejump=false;
@@ -10103,9 +10158,9 @@ try{ window.__sbySectionSettled=function(id){ try{ var sec=document.getElementBy
       var finishRestore=function(){
         var started=Date.now();
         var release=function(){
-          if(regionReady()||Date.now()-started>1500){
+          if((regionReady()&&barReady())||Date.now()-started>1500){
             restoring=false;
-            try{document.documentElement.classList.remove('sby-restore-pending');}catch(e){}
+            releaseBoot();
             return;
           }
           setTimeout(release,30);
@@ -10135,11 +10190,11 @@ try{ window.__sbySectionSettled=function(id){ try{ var sec=document.getElementBy
         setTimeout(attempt,30);
       };
       attempt();
-    }else if(document.documentElement.classList.contains('sby-restore-pending')){
+    }else if(document.documentElement.classList.contains('sby-restore-pending')||document.documentElement.classList.contains('sby-boot-bar-hold')){
       var waitStarted=Date.now();
       var waitRelease=function(){
-        if(regionReady()||Date.now()-waitStarted>1500){
-          try{document.documentElement.classList.remove('sby-restore-pending');}catch(e){}
+        if((regionReady()&&barReady())||Date.now()-waitStarted>1500){
+          releaseBoot();
           return;
         }
         setTimeout(waitRelease,30);
@@ -12085,12 +12140,6 @@ html:not(#__sby) #papan-100 .p100-pill-segera.sby-toggle-play[data-on="true"] .p
 html[data-theme="dark"]:not(#__sby) #papan-100 .train-side .minutes,html.dark:not(#__sby) #papan-100 .train-side .minutes,html[data-theme="dark"]:not(#__sby) #papan-100 .station-line,html.dark:not(#__sby) #papan-100 .station-line,html[data-theme="dark"]:not(#__sby) #papan-100 .train-copy>p,html.dark:not(#__sby) #papan-100 .train-copy>p{color:#94A3B8}
 html[data-theme="dark"]:not(#__sby) #papan-100 .badge.past,html.dark:not(#__sby) #papan-100 .badge.past{background:#334155;color:#CBD5E1}
 html:not(#__sby) #pilih-stasiun .station-card.is-active .station-name{font-weight:700}
-@media (orientation:portrait) and (max-width:639px){
-html:not(#__sby){--sby-frame-h:calc(100vh - 114px - var(--safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
-@supports (height:100svh){html:not(#__sby){--sby-frame-h:calc(100svh - 114px - var(--safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
-html:not(#__sby) main{padding-top:calc(16px + var(--safe-area-inset-top,0px))}
-html:not(#__sby) main>section:first-child,html:not(#__sby) #pilih-stasiun>div,html:not(#__sby) body #papan-100#papan-100{height:var(--sby-frame-h);min-height:var(--sby-frame-h);max-height:var(--sby-frame-h)}
-}
 </style>
 <script>
 try{(function(){
