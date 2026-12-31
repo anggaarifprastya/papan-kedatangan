@@ -14,7 +14,7 @@
     var root=document.documentElement;
     root.classList.add('sby-page-gradient');
     root.setAttribute('data-sby-page-gradient',palettes[picked][0]);
-    root.style.setProperty('--sby-page-gradient','linear-gradient(to bottom right,'+palettes[picked].slice(1).join(',')+')');
+    root.style.setProperty('--sby-page-gradient','linear-gradient(to bottom right,'+palettes[picked].slice(1).join(',')+')');try{root.style.backgroundColor=palettes[picked][3];}catch(e){}
     window.__sbyPageGradientColors=palettes[picked].slice(1);
   }
   function pickGradient(last){
@@ -63,7 +63,7 @@ window.__SBY_STATION_ORDER = ["BJ","KPS","SRJ","BWO","BBT","PC","LMG","DD","CME"
 window.__SBY_STATION_NAMES = {BJ:'Bojonegoro',KPS:'Kapas',SRJ:'Sumberrejo',BWO:'Bowerno',BBT:'Babat',PC:'Pucuk',LMG:'Lamongan',DD:'Duduk',CME:'Cerme',IDO:'Indro',BNW:'Benowo',KDA:'Kandangan',TES:'Tandes',SBI:'Surabaya Pasarturi',SB:'Surabaya Kota',SGU:'Surabaya Gubeng',WO:'Wonokromo',SPJ:'Sepanjang',WR:'Waru',GDG:'Gedangan',SDA:'Sidoarjo',TGA:'Tanggulangin',PR:'Porong',TLN:'Tulangan',BH:'Boharan',KRN:'Krian',KDN:'Kedinding',TRK:'Tarik',MR:'Mojokerto',SBO:'Sumobito',JG:'Jombang',SMB:'Sembung',KTS:'Kertosono',NJ:'Nganjuk',CRB:'Caruban',MN:'Madiun',MAG:'Magetan',NGW:'Ngawi',WK:'Walikukun',PWA:'Purwoasri',PPR:'Papar',KD:'Kediri',NDL:'Ngadiluwih',KRS:'Kras',NJG:'Ngujang',TA:'Tulungagung',SBL:'Sumbergempol',NT:'Ngunut',RJ:'Rejotangan',BL:'Blitar',GRM:'Garum',TAL:'Talun',WG:'Wlingi',KSB:'Kesamben',PGJ:'Pogajih',PS:'Pasuruan',PB:'Probolinggo',KK:'Klakah',TGL:'Tanggul',RBP:'Rambipuji',JR:'Jember',KLT:'Kalisat',KBR:'Kalibaru',GLM:'Glenmore',SWD:'Sumberwadung',KSL:'Kalisetail',TGR:'Temuguruh',RGP:'Rogojampi',BWI:'Banyuwangi Kota',AGO:'Argopuro',KTG:'Ketapang',BG:'Bangil',LW:'Lawang',SGS:'Singosari',BMG:'Blimbing',ML:'Malang',MLK:'Malang Kotalama',PSI:'Pakisaji',KPN:'Kepanjen',NB:'Ngebruk',SBP:'Sumberpucung'};
 window.__SBY_STATION_COLORS = {BJ:'#0E7490',KPS:'#A16207',SRJ:'#3F6212',BWO:'#9D174D',BBT:'#84CC16',PC:'#B45309',LMG:'#7C3AED',DD:'#F59E0B',CME:'#0D9488',IDO:'#86198F',BNW:'#F97316',KDA:'#06B6D4',TES:'#4F46E5',SBI:'#A21CAF',SB:'#0369A1',SGU:'#FF7A00',WO:'#A78BFA',SPJ:'#34D399',WR:'#F472B6',GDG:'#65A30D',SDA:'#38BDF8',TGA:'#A855F7',PR:'#EF4444',TLN:'#14B8A6',BH:'#4D7C0F',KRN:'#DB2777',KDN:'#155E75',TRK:'#22C55E',MR:'#EAB308',SBO:'#1E40AF',JG:'#B91C1C',SMB:'#047857',KTS:'#6D28D9',NJ:'#C2410C',CRB:'#0F766E',MN:'#7E22CE',MAG:'#BE185D',NGW:'#166534',WK:'#92400E',PWA:'#075985',PPR:'#701A75',KD:'#DC2626',NDL:'#14532D',KRS:'#78350F',NJG:'#115E59',TA:'#1E3A8A',SBL:'#365314',NT:'#831843',RJ:'#7C2D12',BL:'#4338CA',GRM:'#558B2F',TAL:'#00897B',WG:'#5E35B1',KSB:'#AD1457',PGJ:'#6A1B9A',PS:'#059669',PB:'#0277BD',KK:'#2E7D32',TGL:'#EF6C00',RBP:'#4527A0',JR:'#C62828',KLT:'#00695C',KBR:'#33691E',GLM:'#7CB342',SWD:'#00ACC1',KSL:'#3949AB',TGR:'#8E24AA',RGP:'#D81B60',BWI:'#FB8C00',AGO:'#43A047',KTG:'#1E88E5',BG:'#9333EA',LW:'#0891B2',SGS:'#15803D',BMG:'#BE123C',ML:'#1D4ED8',MLK:'#D946EF',PSI:'#EC4899',KPN:'#9A3412',NB:'#8B5CF6',SBP:'#F43F5E'};
 window.__SBY_TERMINUS_COUNTS = {BJ:1,KPS:0,SRJ:0,BWO:0,BBT:3,PC:0,LMG:0,DD:0,CME:0,IDO:4,BNW:0,KDA:0,TES:0,SBI:42,SB:17,SGU:23,WO:0,SPJ:0,WR:0,GDG:0,SDA:3,TGA:0,PR:0,TLN:0,BH:0,KRN:0,KDN:0,TRK:0,MR:4,SBO:0,JG:1,SMB:0,KTS:11,NJ:0,CRB:2,MN:4,MAG:0,NGW:0,WK:0,PWA:0,PPR:0,KD:0,NDL:0,KRS:0,NJG:0,TA:0,SBL:0,NT:0,RJ:0,BL:5,GRM:0,TAL:0,WG:0,KSB:0,PGJ:0,PS:2,PB:2,KK:0,TGL:0,RBP:0,JR:5,KLT:0,KBR:0,GLM:0,SWD:0,KSL:0,TGR:0,RGP:0,BWI:0,AGO:0,KTG:12,BG:4,LW:0,SGS:0,BMG:0,ML:15,MLK:1,PSI:0,KPN:0,NB:0,SBP:0};
-window.__SBY_UPDATE_DATE = "31 Desember 2026"; // MASTER TANGGAL UPDATE — tiap pembaruan, ubah di sini saja, footer ngikutin otomatis.
+window.__SBY_UPDATE_DATE = "1 Januari 2027"; // MASTER TANGGAL UPDATE — tiap pembaruan, ubah di sini saja, footer ngikutin otomatis.
 window.__SBY_STATION_HEADER_NAMES = {BJ:"BOJONEGORO",KPS:"KAPAS",SRJ:"SUMBERREJO",BWO:"BOWERNO",BBT:"BABAT",PC:"PUCUK",LMG:"LAMONGAN",DD:"DUDUK",CME:"CERME",IDO:"INDRO",BNW:"BENOWO",KDA:"KANDANGAN",TES:"TANDES",SBI:"SURABAYA PASARTURI",SB:"SURABAYA KOTA",SGU:"SURABAYA GUBENG",WO:"WONOKROMO",SPJ:"SEPANJANG",WR:"WARU",GDG:"GEDANGAN",SDA:"SIDOARJO",TGA:"TANGGULANGIN",PR:"PORONG",TLN:"TULANGAN",BH:"BOHARAN",KRN:"KRIAN",KDN:"KEDINDING",TRK:"TARIK",MR:"MOJOKERTO",SBO:"SUMOBITO",JG:"JOMBANG",SMB:"SEMBUNG",KTS:"KERTOSONO",NJ:"NGANJUK",CRB:"CARUBAN",MN:"MADIUN",MAG:"MAGETAN",NGW:"NGAWI",WK:"WALIKUKUN",PWA:"PURWOASRI",PPR:"PAPAR",KD:"KEDIRI",NDL:"NGADILUWIH",KRS:"KRAS",NJG:"NGUJANG",TA:"TULUNGAGUNG",SBL:"SUMBERGEMPOL",NT:"NGUNUT",RJ:"REJOTANGAN",BL:"BLITAR",GRM:"GARUM",TAL:"TALUN",WG:"WLINGI",KSB:"KESAMBEN",PGJ:"POGAJIH",PS:"PASURUAN",PB:"PROBOLINGGO",KK:"KLAKAH",TGL:"TANGGUL",RBP:"RAMBIPUJI",JR:"JEMBER",KLT:"KALISAT",KBR:"KALIBARU",GLM:"GLENMORE",SWD:"SUMBERWADUNG",KSL:"KALISETAIL",TGR:"TEMUGURUH",RGP:"ROGOJAMPI",BWI:"BANYUWANGI KOTA",AGO:"ARGOPURO",KTG:"KETAPANG",BG:"BANGIL",LW:"LAWANG",SGS:"SINGOSARI",BMG:"BLIMBING",ML:"MALANG",MLK:"MALANG KOTALAMA",PSI:"PAKISAJI",KPN:"KEPANJEN",NB:"NGEBRUK",SBP:"SUMBERPUCUNG"};
 (function(){
 var _mode='device',_serverAnchor=0,_perfAnchor=0,_syncing=false,_lastSync=-1e12;
@@ -230,7 +230,7 @@ window.__sbyRegionSet=function(id){var next=regionById(id)?id:null;if(next==='fa
 <style>
 html.sby-restore-pending{background:var(--bg,#F8FAFC)}
 html.sby-restore-pending body{opacity:0}
-html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-stasiun-floating,html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-filter-floating,html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-stasiun-floating-mini{visibility:hidden;pointer-events:none;transition:none}
+html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-stasiun-floating,html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-filter-floating,html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-stasiun-floating-mini{visibility:hidden;pointer-events:none;transition:none;transform:translateY(135px) scaleY(.96)}
 </style>
 <script>
 (function(){
@@ -808,12 +808,12 @@ html[data-theme="dark"]:not(#__sby) body, html.dark:not(#__sby) body { backgroun
 html:not(#__sby) .overflow-x-auto, html:not(#__sby) .no-scrollbar, html:not(#__sby) .scrollbar-hide, html:not(#__sby) #papan-100 .p100-scroll, html:not(#__sby) .filter-bar{overscroll-behavior: contain ; touch-action: pan-x pan-y ;}
 html:not(#__sby) body #papan-100 .train-row { content-visibility: visible; contain-intrinsic-size: none; contain: layout style; transition: none ; will-change: auto; }
 html body #papan-100 .train-list { contain: layout style; }
-html.is-scrolling *, html.is-scrolling *::before, html.is-scrolling *::after { transition: none; animation: none; scroll-behavior: auto; }
+html.is-scrolling .station-card, html.is-scrolling .train-list > div { transition: none; animation: none; }
 html.is-scrolling #sby-stasiun-floating,
 html.is-scrolling #sby-filter-floating,
 html.is-scrolling #sby-stasiun-floating *,
 html.is-scrolling #sby-filter-floating * {
-  transition: transform .65s cubic-bezier(.34,1.56,.64,1), opacity .5s ease;
+  transition: transform .65s cubic-bezier(.34,1.56,.64,1);
 }
 html.is-scrolling #sby-stasiun-floating .sby-stasiun-card .sby-card-icon,
 html.is-scrolling #sby-stasiun-floating .sby-stasiun-card .sby-card-name,
@@ -837,7 +837,7 @@ body { margin: 0; line-height: inherit; background: var(--bg); color: var(--text
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.45); border-radius: 999px; }
 ::-webkit-scrollbar-track { background: transparent; }
-html:not(#__sby) #sby-stasiun-floating, html:not(#__sby) #sby-filter-floating { position: fixed !important; left: 0 ; right: 0; bottom: 0; isolation: isolate; touch-action: pan-x; overscroll-behavior: auto; z-index: 2147483647; background: #FFFFFF ; border: none; border-top: none; border-top-width: 0; border-radius: 0; box-shadow: 0 -6px 20px rgba(15,23,42,.10); padding: 0; padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: border-box; font-family:'Inter', system-ui, -apple-system, "Segoe UI", Inter, sans-serif; display: none; flex-direction: row; align-items: stretch; gap: 0; overflow: visible; height: calc(82px + env(safe-area-inset-bottom, 0px)) ; transform: translateZ(0); transition: transform .65s cubic-bezier(.34,1.56,.64,1), opacity .5s ease; will-change: transform, opacity; }
+html:not(#__sby) #sby-stasiun-floating, html:not(#__sby) #sby-filter-floating { position: fixed !important; left: 0 ; right: 0; bottom: 0; isolation: isolate; touch-action: pan-x; overscroll-behavior: auto; z-index: 2147483647; background: #FFFFFF ; border: none; border-top: none; border-top-width: 0; border-radius: 0; box-shadow: 0 -6px 20px rgba(15,23,42,.10); padding: 0; padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: border-box; font-family:'Inter', system-ui, -apple-system, "Segoe UI", Inter, sans-serif; display: none; flex-direction: row; align-items: stretch; gap: 0; overflow: visible; height: calc(82px + env(safe-area-inset-bottom, 0px)) ; transform: translateZ(0); transition: transform .65s cubic-bezier(.34,1.56,.64,1); will-change: transform; }
 html:not(#__sby) #sby-stasiun-track { position: relative ; display: flex ; flex: 1 1 auto; min-width: 0; gap: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scroll-behavior: auto; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; padding: 0; cursor: grab; touch-action: pan-x; overscroll-behavior: contain; }
 #sby-stasiun-track::-webkit-scrollbar { display: none; }
 #sby-stasiun-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
@@ -849,7 +849,7 @@ html:not(#__sby) #sby-stasiun-indicator.no-anim { transition: none ; }
 #sby-stasiun-floating-mini .mini-dot { width: 22px; height: 22px; border-radius: 999px; background: #FF7A00; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 #sby-stasiun-floating-mini .mini-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html[data-theme="dark"] #sby-stasiun-indicator, html.dark #sby-stasiun-indicator { box-shadow: 0 1px 6px rgba(126,47,174,.55); }
-html:not(#__sby) #sby-stasiun-floating-mini { touch-action: auto; position: fixed ; left: 0 ; right: 0; bottom: 0; z-index: 2147483647; display: none; align-items: center; justify-content: center ; gap: 8px; background: #0F172A ; color: #9CA3AF ; border: none; border-top: 1px solid #1E293B; border-radius: 0; box-shadow: 0 -6px 20px rgba(15,23,42,.20); padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)) 12px; font-family:'Inter', system-ui, -apple-system, "Segoe UI", Inter, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer; box-sizing: border-box; height: calc(48px + env(safe-area-inset-bottom, 0px)) ; transform: translateZ(0); transition: transform .65s cubic-bezier(.34,1.56,.64,1), opacity .5s ease; will-change: transform, opacity; }
+html:not(#__sby) #sby-stasiun-floating-mini { touch-action: auto; position: fixed ; left: 0 ; right: 0; bottom: 0; z-index: 2147483647; display: none; align-items: center; justify-content: center ; gap: 8px; background: #0F172A ; color: #9CA3AF ; border: none; border-top: 1px solid #1E293B; border-radius: 0; box-shadow: 0 -6px 20px rgba(15,23,42,.20); padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)) 12px; font-family:'Inter', system-ui, -apple-system, "Segoe UI", Inter, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer; box-sizing: border-box; height: calc(48px + env(safe-area-inset-bottom, 0px)) ; transform: translateZ(0); transition: transform .65s cubic-bezier(.34,1.56,.64,1); will-change: transform; }
 html:not(#__sby) div[aria-label="Filter kategori dan status kedatangan - multi-select"]{padding-left: 8px ; padding-right: 8px ; scroll-padding-left: 12px ; scroll-padding-right: 12px ;}
 html:not(#__sby) div[aria-label="Filter kategori dan status kedatangan - multi-select"] button{scroll-margin-inline: 8px ;}
 html:not(#__sby) #sby-filter-track { position: relative ; display: flex ; flex: 1 1 auto; min-width: 0; gap: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scroll-behavior: auto; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; padding: 0; cursor: grab; touch-action: pan-x; overscroll-behavior: contain; }
@@ -2033,7 +2033,7 @@ html.sby-stasiun-floating-collapsed:not(#__sby) #root {
 }
 html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-stasiun-floating, html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-filter-floating, html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-stasiun-floating-mini {
   transform: translateY(135px) scaleY(.96);
-  opacity: 0;
+  opacity: 1;
   visibility: hidden;
   pointer-events: none;
 }
@@ -2057,10 +2057,10 @@ html.sby-stasiun-floating-open:not(#__sby) #root {
   padding-bottom: 90px;
 }
 html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-stasiun-floating, html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-filter-floating, html.sby-bars-ready.sby-stasiun-floating-waiting:not(#__sby):not(#__sby) #sby-stasiun-floating-mini {
-  transition: transform .55s cubic-bezier(.5,0,.75,0), opacity .45s ease, visibility 0s linear .55s;
+  transition: transform .55s cubic-bezier(.5,0,.75,0), visibility 0s linear .55s;
 }
 html.sby-stasiun-floating-shown:not(#__sby) #sby-stasiun-floating, html.sby-stasiun-floating-shown:not(#__sby) #sby-filter-floating, html.sby-stasiun-floating-shown:not(#__sby) #sby-stasiun-floating-mini {
-  transition: transform .65s cubic-bezier(.34,1.56,.64,1), opacity .5s ease, visibility 0s linear 0s;
+  transition: transform .65s cubic-bezier(.34,1.56,.64,1), visibility 0s linear 0s;
 }
 html.sby-stasiun-floating-shown:not(#__sby) #sby-stasiun-floating, html.sby-stasiun-floating-shown:not(#__sby) #sby-filter-floating {
   box-shadow: 0 -10px 28px rgba(0,0,0,.18), 0 4px 16px rgba(0,0,0,.10);
@@ -2116,24 +2116,6 @@ html:not(#__sby) #sby-stasiun-floating .sby-stasiun-card.is-active.sby-icon-wait
 }
 html:not(#__sby) body div[class*="grid-cols-2"] > .station-card:is(:nth-child(9), :nth-child(10), :nth-child(11), :nth-child(12))::before {
   background: linear-gradient(120deg, #1E1B6B 0%, #3B2EB5 25%, #7E2FAE 50%, #D63A8A 72%, #EE6A4A 88%, #F79B2D 100%);
-}
-@media (orientation: portrait) and (pointer: fine),
-       (orientation: portrait) and (hover: hover),
-       (orientation: portrait) and (min-width: 700px){html:not(.sby-stasiun-floating-collapsed):not(.sby-mode-filter):not(#__sby) #sby-stasiun-floating {
-    display: flex; visibility: visible; opacity: 1; pointer-events: auto; transform: none;
-  }
-html.sby-mode-filter:not(.sby-stasiun-floating-collapsed):not(#__sby) #sby-filter-floating {
-    display: flex; visibility: visible; opacity: 1; pointer-events: auto; transform: none;
-  }
-html.sby-stasiun-floating-collapsed:not(#__sby) #sby-stasiun-floating-mini {
-    display: flex; visibility: visible;
-  }}
-@media (orientation: portrait) and (pointer: fine),
-       (orientation: portrait) and (hover: hover),
-       (orientation: portrait) and (min-width: 700px){
-html.sby-bars-ready.sby-stasiun-floating-waiting:not(.sby-stasiun-floating-collapsed):not(.sby-mode-filter):not(#__sby):not(#__sby) #sby-stasiun-floating{visibility:visible;opacity:1;pointer-events:auto;transform:none}
-html.sby-bars-ready.sby-stasiun-floating-waiting.sby-mode-filter:not(.sby-stasiun-floating-collapsed):not(#__sby):not(#__sby) #sby-filter-floating{visibility:visible;opacity:1;pointer-events:auto;transform:none}
-html.sby-bars-ready.sby-stasiun-floating-waiting.sby-stasiun-floating-collapsed:not(#__sby):not(#__sby) #sby-stasiun-floating-mini{visibility:visible;opacity:1;pointer-events:auto;transform:none}
 }
 @media (prefers-reduced-motion: reduce){#sby-stasiun-floating,
   #sby-filter-floating,
@@ -2915,6 +2897,50 @@ html:not(#__sby){--sby-frame-h:calc(100vh - 114px - var(--safe-area-inset-top,0p
 html:not(#__sby) main{padding-top:calc(16px + var(--safe-area-inset-top,0px))}
 html:not(#__sby) main>section:first-child,html:not(#__sby) #pilih-stasiun>div,html:not(#__sby) body #papan-100#papan-100,html:not(#__sby) .sby-pilih-placeholder>div{height:var(--sby-frame-h);min-height:var(--sby-frame-h);max-height:var(--sby-frame-h)}
 }
+</style>
+<style>
+html.sby-stasiun-floating-waiting:not(.sby-bar-entering):not(#__sby):not(#__sby) #sby-stasiun-floating,html.sby-stasiun-floating-waiting:not(.sby-bar-entering):not(#__sby):not(#__sby) #sby-filter-floating,html.sby-stasiun-floating-waiting:not(.sby-bar-entering):not(#__sby):not(#__sby) #sby-stasiun-floating-mini{display:none;visibility:hidden;pointer-events:none}
+html.sby-bar-entering.sby-stasiun-floating-waiting:not(.sby-mode-filter):not(.sby-stasiun-floating-collapsed):not(#__sby):not(#__sby) #sby-stasiun-floating{display:flex;visibility:visible;opacity:1;pointer-events:none;transform:translateY(135px) scaleY(.96);transition:none}
+html.sby-bar-entering.sby-stasiun-floating-waiting.sby-mode-filter:not(.sby-stasiun-floating-collapsed):not(#__sby):not(#__sby) #sby-filter-floating{display:flex;visibility:visible;opacity:1;pointer-events:none;transform:translateY(135px) scaleY(.96);transition:none}
+html.sby-bar-entering.sby-stasiun-floating-waiting.sby-stasiun-floating-collapsed:not(#__sby):not(#__sby) #sby-stasiun-floating-mini{display:flex;visibility:visible;opacity:1;pointer-events:none;transform:translateY(135px) scaleY(.96);transition:none}
+</style>
+<style>
+html:not(.sby-stasiun-floating-shown):not(.sby-bar-entering):not(#__sby):not(#__sby) #sby-stasiun-floating,html:not(.sby-stasiun-floating-shown):not(.sby-bar-entering):not(#__sby):not(#__sby) #sby-filter-floating,html:not(.sby-stasiun-floating-shown):not(.sby-bar-entering):not(#__sby):not(#__sby) #sby-stasiun-floating-mini{display:none;visibility:hidden;pointer-events:none;will-change:auto}
+html.sby-stasiun-floating-shown.sby-mode-filter:not(#__sby):not(#__sby) #sby-stasiun-floating,html.sby-stasiun-floating-shown:not(.sby-mode-filter):not(#__sby):not(#__sby) #sby-filter-floating,html.sby-stasiun-floating-shown:not(.sby-stasiun-floating-collapsed):not(#__sby):not(#__sby) #sby-stasiun-floating-mini,html.sby-stasiun-floating-shown.sby-stasiun-floating-collapsed:not(#__sby):not(#__sby) #sby-stasiun-floating,html.sby-stasiun-floating-shown.sby-stasiun-floating-collapsed:not(#__sby):not(#__sby) #sby-filter-floating{display:none;visibility:hidden;pointer-events:none}
+html.sby-bar-entering.sby-stasiun-floating-waiting:not(.sby-mode-filter):not(.sby-stasiun-floating-collapsed):not(#__sby):not(#__sby) #sby-stasiun-floating,html.sby-bar-entering.sby-stasiun-floating-waiting.sby-mode-filter:not(.sby-stasiun-floating-collapsed):not(#__sby):not(#__sby) #sby-filter-floating,html.sby-bar-entering.sby-stasiun-floating-waiting.sby-stasiun-floating-collapsed:not(#__sby):not(#__sby) #sby-stasiun-floating-mini{transform:translateY(calc(100% + 8px)) scaleY(.96);box-shadow:none}
+</style>
+<style>
+html:not(#__sby):not(#__sby) #sby-stasiun-floating,html:not(#__sby):not(#__sby) #sby-filter-floating{background:transparent;box-shadow:none;will-change:auto}
+html:not(#__sby) #sby-stasiun-track,html:not(#__sby) #sby-filter-track{background:#FFFFFF;box-shadow:0 -6px 20px rgba(15,23,42,.10);height:100%}
+html.dark:not(#__sby) #sby-stasiun-track,html[data-theme="dark"]:not(#__sby) #sby-stasiun-track,html.dark:not(#__sby) #sby-filter-track,html[data-theme="dark"]:not(#__sby) #sby-filter-track{background:#0F172A;box-shadow:0 -6px 20px rgba(0,0,0,.35)}
+html:not(#__sby):not(#__sby) #sby-stasiun-floating-mini{background:transparent;box-shadow:none;isolation:isolate;will-change:auto}
+html:not(#__sby) #sby-stasiun-floating-mini::before{content:"";position:absolute;inset:0;background:#0F172A;border-top:1px solid #1E293B;box-shadow:0 -6px 20px rgba(15,23,42,.20);z-index:-1}
+html:not(.sby-mode-filter):not(.sby-stasiun-floating-collapsed).sby-stasiun-floating-waiting:not(.sby-bar-entering):not(#__sby):not(#__sby):not(#__sby) #sby-stasiun-floating,html.sby-mode-filter:not(.sby-stasiun-floating-collapsed).sby-stasiun-floating-waiting:not(.sby-bar-entering):not(#__sby):not(#__sby):not(#__sby) #sby-filter-floating,html.sby-stasiun-floating-collapsed.sby-stasiun-floating-waiting:not(.sby-bar-entering):not(#__sby):not(#__sby):not(#__sby) #sby-stasiun-floating-mini{display:flex;visibility:visible;opacity:0;transform:translateY(0);pointer-events:none;animation:none;transition:opacity .18s ease}
+html.sby-bar-entering:not(#__sby):not(#__sby) #sby-stasiun-floating,html.sby-bar-entering:not(#__sby):not(#__sby) #sby-filter-floating,html.sby-bar-entering:not(#__sby):not(#__sby) #sby-stasiun-floating-mini{opacity:0;animation:none}
+html.sby-stasiun-floating-shown:not(#__sby):not(#__sby) #sby-stasiun-floating,html.sby-stasiun-floating-shown:not(#__sby):not(#__sby) #sby-filter-floating,html.sby-stasiun-floating-shown:not(#__sby):not(#__sby) #sby-stasiun-floating-mini{opacity:1;animation:none;transition:transform .65s cubic-bezier(.34,1.56,.64,1),opacity .25s ease}
+html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-stasiun-floating,html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-filter-floating,html.sby-boot-bar-hold:not(#__sby):not(#__sby) #sby-stasiun-floating-mini{opacity:0;animation:none;pointer-events:none}
+html:not(#__sby) #sby-stasiun-floating .sby-card-icon,html:not(#__sby) #sby-stasiun-floating .sby-card-name,html:not(#__sby) #sby-filter-floating .sby-card-icon,html:not(#__sby) #sby-filter-floating .sby-card-name,html:not(#__sby) #sby-stasiun-indicator,html:not(#__sby) #sby-filter-indicator{will-change:auto;filter:none}
+html.sby-page-gradient body::before{transform:translateZ(0)}
+</style>
+<style>
+html.sby-page-gradient[data-sby-page-gradient]:not(#__sby){background-size:100% 100vh;background-size:100% 100lvh;background-position:top left}
+html.sby-page-gradient[data-sby-page-gradient]:not(#__sby) body::before{inset:auto;top:0;left:0;right:0;height:100vh;height:100lvh}
+</style>
+<style>
+html.dark:not(#__sby) #floating-actions #fab-actions-group .theme-toggle-floating,html[data-theme="dark"]:not(#__sby) #floating-actions #fab-actions-group .theme-toggle-floating{background:#FFC308;color:#0F172A}
+html:not(#__sby) #floating-actions #btn-scroll-pilih{background:#111827;color:#FFFFFF}
+</style>
+<style>
+html:not(#__sby) #floating-actions #btn-scroll-pilih{background:#0F766E;color:#FFFFFF}
+</style>
+<style>
+html:not(#__sby) #floating-actions #btn-refresh{background:#C2410C;color:#FFFFFF}
+</style>
+<style>
+html.dark:not(#__sby) #sby-stasiun-floating .sby-stasiun-card:not(.is-active) .sby-card-icon,html[data-theme="dark"]:not(#__sby) #sby-stasiun-floating .sby-stasiun-card:not(.is-active) .sby-card-icon,html.dark:not(#__sby) #sby-filter-floating .sby-filter-card:not(.is-active) .sby-card-icon,html[data-theme="dark"]:not(#__sby) #sby-filter-floating .sby-filter-card:not(.is-active) .sby-card-icon,html.dark:not(#__sby) #sby-stasiun-floating .sby-stasiun-card.is-active.sby-icon-wait .sby-card-icon,html[data-theme="dark"]:not(#__sby) #sby-stasiun-floating .sby-stasiun-card.is-active.sby-icon-wait .sby-card-icon{background:#1E293B;background-image:none}
+</style>
+<style>
+html:not(#__sby):not(#__sby) #sby-filter-floating .sby-filter-card:not(.is-active) .sby-card-icon{filter:none}
 </style>
 </head>
 <body>
@@ -6838,6 +6864,17 @@ window._sbyGuardTimers.push(setTimeout(_gPoll, 500));
   function schedulePendingIndicatorRelease(){
     if(!_pendingIndicatorOnShow || _pendingIndicatorReleaseTimer) return false;
     if(!isStationBarShownForIndicator()) return false;
+    if(document.documentElement.classList.contains('sby-boot-bar-hold')){
+      try{
+        var _indBoot = document.getElementById('sby-stasiun-indicator');
+        if(_indBoot && _pendingIndicatorFromW >= 40) _indBoot.style.width = _pendingIndicatorFromW + 'px';
+      }catch(e){}
+      _pendingIndicatorReleaseTimer = setTimeout(function(){
+        _pendingIndicatorReleaseTimer = null;
+        schedulePendingIndicatorRelease();
+      }, 120);
+      return true;
+    }
     try{
       var _indSched = document.getElementById('sby-stasiun-indicator');
       if(_indSched){
@@ -7500,8 +7537,10 @@ window._sbyGuardTimers.push(setTimeout(_gPoll, 500));
                 var _txHold = _targetHold.offsetLeft - _trackHold.scrollLeft - 3;
                 if(Math.abs(_txHold - _pendingIndicatorFromX) <= 8){
                   _pendingIndicatorFromX = _txHold;
-                  _pendingIndicatorFromW = _targetHold.offsetWidth + 6;
-                  _ind2.style.width = _pendingIndicatorFromW + 'px';
+                  if(_targetHold.offsetWidth >= 40){
+                    _pendingIndicatorFromW = _targetHold.offsetWidth + 6;
+                    _ind2.style.width = _pendingIndicatorFromW + 'px';
+                  }
                   _ind2.style.transform = 'translateX(' + _txHold + 'px) scaleX(1)';
                   _ind2._lastX = _txHold;
                   try{ if(_iconSwapTarget === _focus) _finishIconSwap(); }catch(e){}
@@ -7576,6 +7615,8 @@ window._sbyGuardTimers.push(setTimeout(_gPoll, 500));
   var boardVisible = false;
   var visibilityTimer = null;
   var lastShouldHide = null;
+  var _atPapanSince = 0;
+  var _showConfirmTimer = null;
   var filterResetTimer = null;
   var modeBeforeMini = 'station';
 
@@ -7756,47 +7797,49 @@ window._sbyGuardTimers.push(setTimeout(_gPoll, 500));
     }catch(e){}
   }
   function applyVisibility(){
-
+    try{ window.__sbyApplyBarVisibility = applyVisibility; }catch(e){}
+    var htmlEl = document.documentElement;
+    var atPapan = false;
+    var leaving = true;
     try{
-      if(isWadahKartuTerlihat()){
-        clearTimeout(visibilityTimer);
-        cancelPendingIndicatorRelease();
-        var _html = document.documentElement;
-
-        if(!_html.classList.contains('sby-stasiun-floating-waiting')){
-          _html.classList.add('sby-stasiun-floating-waiting');
-          _html.classList.remove('sby-stasiun-floating-shown');
+      var board = document.getElementById('papan-kedatangan') || document.getElementById('papan-100') || document.getElementById('board');
+      if(board){
+        var y = window.scrollY || document.documentElement.scrollTop || 0;
+        var cache = window.__sbyPapanRectCache;
+        var rTop, rBottom, rHeight;
+        if(cache && cache.height > 200 && Date.now() - cache.at < 4000){
+          rTop = cache.top - y; rHeight = cache.height; rBottom = rTop + rHeight;
+        } else {
+          var r = board.getBoundingClientRect();
+          rTop = r.top; rBottom = r.bottom; rHeight = r.height;
+          window.__sbyPapanRectCache = {top: r.top + y, height: r.height, at: Date.now()};
         }
-        if(_html.classList.contains('sby-mode-filter')){
-          clearTimeout(filterResetTimer);
-          filterResetTimer = setTimeout(function(){ var _h = document.documentElement; if(_h.classList.contains('sby-mode-filter')){ _h.classList.remove('sby-mode-filter'); } }, 560);
+        if(window.__sbySafeTopCache === undefined){
+          try{ window.__sbySafeTopCache = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top')) || 0; }catch(e2){ window.__sbySafeTopCache = 0; }
         }
-        lastShouldHide = true;
-        return;
+        var safeTop = window.__sbySafeTopCache || 0;
+        atPapan = rHeight > 200 && rTop <= 40 + safeTop && rBottom > 0;
+        leaving = rTop > 56 + safeTop || rBottom <= 0;
       }
     }catch(e){}
-    var _boardAny = false;
-    try{
-      var _board = document.getElementById('papan-kedatangan') || document.getElementById('papan-100') || document.getElementById('board');
-      if(_board){
-        var _r = _board.getBoundingClientRect();
-        var _vh = window.innerHeight || document.documentElement.clientHeight || 0;
-        _boardAny = _r.bottom > 0 && _r.top < _vh;
-      } else {
-        _boardAny = boardVisible;
+    if(atPapan && lastShouldHide !== false){
+      if(!_atPapanSince) _atPapanSince = Date.now();
+      if(Date.now() - _atPapanSince < 90){
+        if(!_showConfirmTimer) _showConfirmTimer = setTimeout(function(){ _showConfirmTimer = null; applyVisibility(); }, 95);
+        return;
       }
-    }catch(e){
-      _boardAny = boardVisible;
+    } else if(!atPapan){
+      _atPapanSince = 0;
+      if(_showConfirmTimer){ clearTimeout(_showConfirmTimer); _showConfirmTimer = null; }
     }
-
-    var shouldHide = !_boardAny;
-
+    var shouldHide = !atPapan && !(lastShouldHide === false && !leaving);
+    try{ ['sby-stasiun-floating','sby-filter-floating','sby-stasiun-floating-mini'].forEach(function(id){ var el=document.getElementById(id); if(el && el.inert !== shouldHide) el.inert = shouldHide; }); }catch(e){}
     if(shouldHide === lastShouldHide){ if(!shouldHide) schedulePendingIndicatorRelease(); return; }
     clearTimeout(visibilityTimer);
     lastShouldHide = shouldHide;
-    var htmlEl = document.documentElement;
     if(shouldHide){
       cancelPendingIndicatorRelease();
+      htmlEl.classList.remove('sby-bar-entering');
       htmlEl.classList.add('sby-stasiun-floating-waiting');
       htmlEl.classList.remove('sby-stasiun-floating-shown');
       if(htmlEl.classList.contains('sby-mode-filter')){
@@ -7805,16 +7848,24 @@ window._sbyGuardTimers.push(setTimeout(_gPoll, 500));
       }
     } else {
       clearTimeout(filterResetTimer);
-      if(htmlEl.classList.contains('sby-mode-filter')){
+      if(htmlEl.classList.contains('sby-mode-filter') && htmlEl.dataset.sbyBarModeReset === '1'){
         htmlEl.classList.remove('sby-mode-filter');
+        htmlEl.dataset.sbyBarModeReset = '';
         try{ void htmlEl.offsetHeight; }catch(e){}
-        requestAnimationFrame(function(){ htmlEl.classList.remove('sby-stasiun-floating-waiting'); htmlEl.classList.add('sby-stasiun-floating-shown'); try{ ensureStasiunActiveVisible(); }catch(e){} try{ schedulePendingIndicatorRelease(); }catch(e){} });
-      } else {
-        htmlEl.classList.remove('sby-stasiun-floating-waiting');
-        htmlEl.classList.add('sby-stasiun-floating-shown');
-        try{ ensureStasiunActiveVisible(); }catch(e){}
-        try{ schedulePendingIndicatorRelease(); }catch(e){}
       }
+      htmlEl.classList.add('sby-bar-entering');
+      try{ void htmlEl.offsetHeight; }catch(e){}
+      requestAnimationFrame(function(){
+        if(lastShouldHide !== false){ htmlEl.classList.remove('sby-bar-entering'); return; }
+        try{ ensureStasiunActiveVisible(); }catch(e){}
+        requestAnimationFrame(function(){
+          if(lastShouldHide !== false){ htmlEl.classList.remove('sby-bar-entering'); return; }
+          htmlEl.classList.remove('sby-stasiun-floating-waiting');
+          htmlEl.classList.add('sby-stasiun-floating-shown');
+          htmlEl.classList.remove('sby-bar-entering');
+          try{ schedulePendingIndicatorRelease(); }catch(e){}
+        });
+      });
     }
   }
   function setupTrainCardClick(){
@@ -7960,13 +8011,9 @@ window._sbyGuardTimers.push(setTimeout(_gPoll, 500));
   function init(){
     if(document.documentElement.dataset.sbyBarsInit==='1') return;
     try{
-      if(typeof isDesktopPortrait === 'function' && isDesktopPortrait()){
-        document.documentElement.classList.remove('sby-stasiun-floating-waiting');
-        document.documentElement.classList.add('sby-stasiun-floating-shown');
-        lastShouldHide = false;
-      } else {
-        document.documentElement.classList.add('sby-stasiun-floating-waiting'); lastShouldHide = true;
-      }
+      document.documentElement.classList.add('sby-stasiun-floating-waiting');
+      document.documentElement.classList.remove('sby-stasiun-floating-shown');
+      lastShouldHide = true;
     }catch(e){}
     build();
     buildFilter();
@@ -8783,47 +8830,7 @@ try{
 
 }catch(e){}
 
-try{
 
-(function(){
-  function isDP(){
-    try{
-      var w = window.innerWidth||0, h = window.innerHeight||0;
-      if(!w || !h) return false;
-      if(h <= w) return false;
-      try{ if(window.matchMedia && window.matchMedia('(pointer: fine)').matches) return true; }catch(e){}
-      try{ if(window.matchMedia && window.matchMedia('(hover: hover)').matches) return true; }catch(e){}
-      if(w >= 700) return true;
-      return false;
-    }catch(e){ return false; }
-  }
-  function force(){
-    if(!isDP()) return;
-    try{
-      var h = document.documentElement;
-
-      
-      try{
-        var a = document.getElementById('sby-stasiun-floating'); if(a) a.removeAttribute('hidden');
-        var b = document.getElementById('sby-filter-floating'); if(b) b.removeAttribute('hidden');
-        var c = document.getElementById('sby-stasiun-floating-mini'); if(c) c.removeAttribute('hidden');
-      }catch(e){}
-      h.classList.remove('sby-stasiun-floating-waiting');
-      h.classList.add('sby-stasiun-floating-shown');
-      if(!h.classList.contains('sby-stasiun-floating-open') && !h.classList.contains('sby-stasiun-floating-collapsed')){
-        h.classList.add('sby-stasiun-floating-open');
-      }
-    }catch(e){}
-  }
-  window.addEventListener('resize', force, {passive:true});
-  window.addEventListener('orientationchange', function(){ setTimeout(force, 100); setTimeout(force, 400); });
-
-  setInterval(force, 5000);
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(force, 300); });
-  else setTimeout(force, 300);
-})();
-
-}catch(e){}
 
 try{
 
@@ -10121,31 +10128,61 @@ try{ window.__sbySectionSettled=function(id){ try{ var sec=document.getElementBy
         return !list.length||vis===list.length;
       }catch(e){return true;}
     }
-    function barReady(){
+    function barReady(strict){
       try{
-        if(!snap||snap.section!=='papan')return true;
+        if(!snap||(snap.section!=='papan'&&snap.section!=='pilih'))return true;
         var html=document.documentElement;
         if(!html.classList.contains('sby-bars-ready'))return false;
         if(!document.body||!document.body.classList.contains('sby-header-ready'))return false;
+        if(document.fonts&&document.fonts.status!=='loaded')return false;
         var track=document.getElementById('sby-stasiun-track');
         if(!track||track.children.length<2)return false;
+        var vw=window.innerWidth||0;
+        var vh=window.innerHeight||0;
+        var cards=track.querySelectorAll('.sby-stasiun-card');
+        var anyCard=false;
+        for(var i=0;i<cards.length;i++){
+          if(window.getComputedStyle(cards[i]).display==='none')continue;
+          var cr=cards[i].getBoundingClientRect();
+          if(cr.width>0&&cr.right>0&&cr.left<vw){anyCard=true;break;}
+        }
+        if(!anyCard)return false;
+        if(snap.section==='pilih'){
+          var wadah=document.querySelector('#pilih-stasiun .station-chain-scroll');
+          if(!wadah)return false;
+          var wr=wadah.getBoundingClientRect();
+          if(wr.height<50)return false;
+          if(wr.bottom<=0||wr.top>=vh)return !strict;
+          return html.classList.contains('sby-stasiun-floating-waiting')&&!html.classList.contains('sby-stasiun-floating-shown');
+        }
         var papan=document.getElementById('papan-100');
         if(!papan)return false;
         var rect=papan.getBoundingClientRect();
         if(rect.height<100)return false;
         var list=document.getElementById('p100-list');
         if(!list||!list.children.length)return false;
-        if(rect.bottom<=0||rect.top>=(window.innerHeight||0))return true;
+        if(rect.bottom<=0||rect.top>=vh)return !strict;
         if(html.classList.contains('sby-stasiun-floating-waiting'))return false;
         if(!html.classList.contains('sby-stasiun-floating-shown'))return false;
-        return Math.abs(rect.top-16-safeTop())<=48;
+        if(Math.abs(rect.top-16-safeTop())>48)return false;
+        var ind=document.getElementById('sby-stasiun-indicator');
+        if(ind&&ind.style.opacity!=='0'&&!html.classList.contains('sby-boot-bar-hold')){
+          var ir=ind.getBoundingClientRect();
+          if((ind.offsetWidth||ir.width)<40||ir.left<-6||ir.right>vw+6)return false;
+        }
+        return true;
       }catch(e){return true;}
     }
+    var bootReleased=false;
     function releaseBoot(){
-      try{
-        document.documentElement.classList.remove('sby-restore-pending');
-        document.documentElement.classList.remove('sby-boot-bar-hold');
-      }catch(e){}
+      if(bootReleased)return;
+      bootReleased=true;
+      try{document.documentElement.classList.remove('sby-restore-pending');}catch(e){}
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          try{document.documentElement.classList.remove('sby-boot-bar-hold');}catch(e){}
+        });
+      });
     }
     if(restoring){
       var tries=0;
@@ -10157,8 +10194,12 @@ try{ window.__sbySectionSettled=function(id){ try{ var sec=document.getElementBy
       document.addEventListener('keydown',cancel,{passive:true,capture:true,once:true});
       var finishRestore=function(){
         var started=Date.now();
+        var lastY=null;
+        var stable=0;
         var release=function(){
-          if((regionReady()&&barReady())||Date.now()-started>1500){
+          var y=Math.round(window.scrollY||0);
+          if(y===lastY)stable++;else{lastY=y;stable=0;}
+          if((stable>=2&&regionReady()&&barReady(true))||Date.now()-started>1500){
             restoring=false;
             releaseBoot();
             return;
@@ -10170,6 +10211,7 @@ try{ window.__sbySectionSettled=function(id){ try{ var sec=document.getElementBy
       var jump=function(){
         var target=targetFor(snap.section);
         if(target===null)return false;
+        if(Math.abs((window.scrollY||0)-target)<=2)return true;
         try{window.scrollTo(0,target);}catch(e){}
         return Math.abs((window.scrollY||0)-target)<=2;
       };
@@ -10192,8 +10234,12 @@ try{ window.__sbySectionSettled=function(id){ try{ var sec=document.getElementBy
       attempt();
     }else if(document.documentElement.classList.contains('sby-restore-pending')||document.documentElement.classList.contains('sby-boot-bar-hold')){
       var waitStarted=Date.now();
+      var waitLastY=null;
+      var waitStable=0;
       var waitRelease=function(){
-        if((regionReady()&&barReady())||Date.now()-waitStarted>1500){
+        var y=Math.round(window.scrollY||0);
+        if(y===waitLastY)waitStable++;else{waitLastY=y;waitStable=0;}
+        if((waitStable>=1&&regionReady()&&barReady(false))||Date.now()-waitStarted>1500){
           releaseBoot();
           return;
         }
@@ -11902,7 +11948,9 @@ var iv=setInterval(function(){
     }
     if(!colors.length)return null;
     var w=window.innerWidth||document.documentElement.clientWidth||1;
-    var h=window.innerHeight||document.documentElement.clientHeight||1;
+    var h=window.__sbyLvhPx||0;
+    if(!h){ try{ var _d=document.createElement('div'); _d.style.cssText='position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none'; document.body.appendChild(_d); h=_d.offsetHeight||0; _d.remove(); if(h) window.__sbyLvhPx=h; }catch(e){} }
+    if(!h) h=window.innerHeight||document.documentElement.clientHeight||1;
     var t=((x/w)+(y/h))/2;
     if(t<0)t=0;
     if(t>1)t=1;
@@ -12166,5 +12214,15 @@ targets.forEach(function(t){t.lastOn=isOn(t);});
 [350,900,1800].forEach(function(ms){setTimeout(check,ms);});
 })();}catch(e){}
 </script>
+<script>
+try{
+  var _sbyBarGateKick=function(){ try{ if(window.__sbyApplyBarVisibility) window.__sbyApplyBarVisibility(); }catch(e){} };
+  window.addEventListener('scroll',_sbyBarGateKick,{passive:true,capture:true});
+  window.addEventListener('touchmove',_sbyBarGateKick,{passive:true,capture:true});
+  window.addEventListener('resize',function(){ try{ window.__sbyPapanRectCache=null; window.__sbySafeTopCache=undefined; }catch(e){} _sbyBarGateKick(); },{passive:true});
+  if(window.visualViewport){ window.visualViewport.addEventListener('resize',_sbyBarGateKick); window.visualViewport.addEventListener('scroll',_sbyBarGateKick); }
+}catch(e){}
+</script>
+<script>try{window.addEventListener('orientationchange',function(){window.__sbyLvhPx=0;});}catch(e){}</script>
 </body>
 </html>
