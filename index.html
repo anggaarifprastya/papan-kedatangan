@@ -4812,7 +4812,27 @@ function renderPapan(){
     var info=readOrigList();
     var rows=info.rows;
     try{
-      if(isFilterOn()){
+      var _statusNow=[];
+      var _pillBtns=document.querySelectorAll('#pilih-stasiun [aria-label="Filter kategori dan status kedatangan - multi-select"] button[aria-pressed="true"]');
+      for(var _pi2=0;_pi2<_pillBtns.length;_pi2++){
+        var _pt2=(_pillBtns[_pi2].textContent||'').trim();
+        if(_pt2==='Segera Tiba') _statusNow.push('segera');
+        else if(_pt2==='Sudah Tiba') _statusNow.push('sudah');
+        else if(_pt2==='Terjadwal') _statusNow.push('terjadwal');
+      }
+      if(!_statusNow.length){
+        try{
+          var _sv=JSON.parse(localStorage.getItem('sbySearchStatus')||'[]');
+          if(Array.isArray(_sv)){
+            for(var _si2=0;_si2<_sv.length;_si2++){
+              if(_sv[_si2]==='segera_tiba'||_sv[_si2]==='segera') _statusNow.push('segera');
+              else if(_sv[_si2]==='sudah_tiba'||_sv[_si2]==='sudah') _statusNow.push('sudah');
+              else if(_sv[_si2]==='terjadwal') _statusNow.push('terjadwal');
+            }
+          }
+        }catch(e2){}
+      }
+      if(_statusNow.length&&_statusNow.length<3){
         var _durNow=window.__sbySegeraDurasi||60;
         var _partsNow=sbyFmtHM().formatToParts(window.__sbyNow?window.__sbyNow():new Date());
         var _nowMin=parseInt((_partsNow.find(function(x){return x.type==='hour';})||{}).value||'0',10)*60+parseInt((_partsNow.find(function(x){return x.type==='minute';})||{}).value||'0',10);
@@ -4821,7 +4841,9 @@ function renderPapan(){
           if(_tp.length<2) return true;
           var _diff=(parseInt(_tp[0],10)*60+parseInt(_tp[1],10))-_nowMin;
           if(_diff>=-1439&&_diff<=-(1440-_durNow)) _diff+=1440;
-          return _diff>0&&_diff<=_durNow;
+          if(_diff<=0) return _statusNow.indexOf('sudah')!==-1;
+          if(_diff<=_durNow) return _statusNow.indexOf('segera')!==-1;
+          return _statusNow.indexOf('terjadwal')!==-1;
         });
       }
     }catch(e){}
@@ -9252,7 +9274,7 @@ try{
 })();
 
 
-(function(){function p100Fit35(){try{var list=document.getElementById('p100-list');var papan=document.getElementById('papan-100');if(!list||!papan)return;var row=list.querySelector('.train-row');if(!row)return;var h=row.offsetHeight||row.getBoundingClientRect().height||0;if(!h||h<40||h>260)return;if(list.style.getPropertyValue('--p100-list-h')!=='auto')list.style.setProperty('--p100-list-h','auto');if(list.style.height!=='auto')list.style.height='auto';if(list.style.flex!=='1 1 auto')list.style.flex='1 1 auto';if(list.style.minHeight!=='0px')list.style.minHeight='0px';if(papan.style.height!=='680px')papan.style.height='680px';if(papan.style.minHeight!=='680px')papan.style.minHeight='680px';if(papan.style.maxHeight!=='680px')papan.style.maxHeight='680px';var pilih=document.getElementById('pilih-stasiun');if(pilih){var frame=pilih.firstElementChild;if(frame){if(frame.style.height!=='680px')frame.style.height='680px';if(frame.style.minHeight!=='680px')frame.style.minHeight='680px';if(frame.style.maxHeight!=='680px')frame.style.maxHeight='680px';var sc=pilih.querySelector('.station-chain-scroll');if(sc){if(sc.style.maxHeight!=='100%')sc.style.maxHeight='100%';if(sc.style.height!=='auto')sc.style.height='auto';if(sc.style.minHeight!=='0px')sc.style.minHeight='0px';if(sc.style.flex!=='0 0 auto')sc.style.flex='0 0 auto';}var wr=pilih.querySelector('.station-chain-wrap');if(wr){if(wr.style.flex!=='1 1 auto')wr.style.flex='1 1 auto';if(wr.style.minHeight!=='0px')wr.style.minHeight='0px';if(wr.style.overflow!=='hidden')wr.style.overflow='hidden';if(wr.style.display!=='block')wr.style.display='block';}}}}catch(e){}}var tries=0;var iv=setInterval(function(){p100Fit35();tries++;if(tries>20)clearInterval(iv);},300);window.addEventListener('resize',p100Fit35,{passive:true});try{var _p100Raf=0;var mo=new MutationObserver(function(){if(_p100Raf)return;_p100Raf=requestAnimationFrame(function(){_p100Raf=0;p100Fit35();});});var l2=document.getElementById('p100-list');if(l2)mo.observe(l2,{childList:true,subtree:true});}catch(e){}})();
+(function(){function p100Fit35(){try{var list=document.getElementById('p100-list');var papan=document.getElementById('papan-100');if(!list||!papan)return;var row=list.querySelector('.train-row');var h=row?(row.offsetHeight||row.getBoundingClientRect().height||0):0;if(h>=40&&h<=260){if(list.style.getPropertyValue('--p100-list-h')!=='auto')list.style.setProperty('--p100-list-h','auto');if(list.style.height!=='auto')list.style.height='auto';if(list.style.flex!=='1 1 auto')list.style.flex='1 1 auto';if(list.style.minHeight!=='0px')list.style.minHeight='0px';}var fh=(window.matchMedia&&window.matchMedia('(orientation:portrait) and (max-width:639px)').matches)?'var(--sby-frame-h)':'680px';if(papan.style.height!==fh)papan.style.height=fh;if(papan.style.minHeight!==fh)papan.style.minHeight=fh;if(papan.style.maxHeight!==fh)papan.style.maxHeight=fh;var pilih=document.getElementById('pilih-stasiun');if(pilih){var frame=pilih.firstElementChild;if(frame){if(frame.style.height!==fh)frame.style.height=fh;if(frame.style.minHeight!==fh)frame.style.minHeight=fh;if(frame.style.maxHeight!==fh)frame.style.maxHeight=fh;var sc=pilih.querySelector('.station-chain-scroll');if(sc){if(sc.style.maxHeight!=='100%')sc.style.maxHeight='100%';if(sc.style.height!=='auto')sc.style.height='auto';if(sc.style.minHeight!=='0px')sc.style.minHeight='0px';if(sc.style.flex!=='0 0 auto')sc.style.flex='0 0 auto';}var wr=pilih.querySelector('.station-chain-wrap');if(wr){if(wr.style.flex!=='1 1 auto')wr.style.flex='1 1 auto';if(wr.style.minHeight!=='0px')wr.style.minHeight='0px';if(wr.style.overflow!=='hidden')wr.style.overflow='hidden';if(wr.style.display!=='block')wr.style.display='block';}}}}catch(e){}}var tries=0;var iv=setInterval(function(){p100Fit35();tries++;if(tries>20)clearInterval(iv);},300);window.addEventListener('resize',p100Fit35,{passive:true});try{var _p100Raf=0;var mo=new MutationObserver(function(){if(_p100Raf)return;_p100Raf=requestAnimationFrame(function(){_p100Raf=0;p100Fit35();});});var l2=document.getElementById('p100-list');if(l2)mo.observe(l2,{childList:true,subtree:true});}catch(e){}})();
 
 
 (function(){
@@ -9260,9 +9282,9 @@ try{
     try{
       var els=document.querySelectorAll('.station-card .station-name');
       for(var i=0;i<els.length;i++){
-        if(els[i].style.fontSize==='13px' && els[i].style.fontWeight==='500' && els[i].style.lineHeight==='1.3' && !els[i].style.color) continue;
+        if(els[i].style.fontSize==='13px' && !els[i].style.fontWeight && els[i].style.lineHeight==='1.3' && !els[i].style.color) continue;
         els[i].style.fontSize='13px';
-        els[i].style.fontWeight='500';
+        els[i].style.removeProperty('font-weight');
         els[i].style.removeProperty('color');
         els[i].style.lineHeight='1.3';
         els[i].style.whiteSpace='normal';
@@ -12062,6 +12084,13 @@ html:not(#__sby) #papan-100 .p100-pill-segera.sby-toggle-play[data-on="true"] .p
 }
 html[data-theme="dark"]:not(#__sby) #papan-100 .train-side .minutes,html.dark:not(#__sby) #papan-100 .train-side .minutes,html[data-theme="dark"]:not(#__sby) #papan-100 .station-line,html.dark:not(#__sby) #papan-100 .station-line,html[data-theme="dark"]:not(#__sby) #papan-100 .train-copy>p,html.dark:not(#__sby) #papan-100 .train-copy>p{color:#94A3B8}
 html[data-theme="dark"]:not(#__sby) #papan-100 .badge.past,html.dark:not(#__sby) #papan-100 .badge.past{background:#334155;color:#CBD5E1}
+html:not(#__sby) #pilih-stasiun .station-card.is-active .station-name{font-weight:700}
+@media (orientation:portrait) and (max-width:639px){
+html:not(#__sby){--sby-frame-h:calc(100vh - 114px - var(--safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+@supports (height:100svh){html:not(#__sby){--sby-frame-h:calc(100svh - 114px - var(--safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+html:not(#__sby) main{padding-top:calc(16px + var(--safe-area-inset-top,0px))}
+html:not(#__sby) main>section:first-child,html:not(#__sby) #pilih-stasiun>div,html:not(#__sby) body #papan-100#papan-100{height:var(--sby-frame-h);min-height:var(--sby-frame-h);max-height:var(--sby-frame-h)}
+}
 </style>
 <script>
 try{(function(){
