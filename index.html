@@ -2956,10 +2956,18 @@ html:not(#__sby) #floating-actions #btn-scroll-pilih{background:#50757D;color:#F
 html.is-samsung-browser:not(#__sby) #btn-exit-pwa{display:none}
 </style>
 <script>
-try{if(/SamsungBrowser\//.test(navigator.userAgent||''))document.documentElement.classList.add('is-samsung-browser')}catch(e){}
+try{var __sbyBrands=(navigator.userAgentData&&navigator.userAgentData.brands)||[];if(/SamsungBrowser\//.test(navigator.userAgent||'')||__sbyBrands.some(function(x){return /Samsung (Browser|Internet)/.test(x.brand||'')})){document.documentElement.classList.add('is-samsung-browser');(function(){var sc=function(){return document.getElementById('root')};var pending=null;var bound=false;var mo=null;var maybeStop=function(){if(bound&&document.body&&document.body.__sbySamsungScrollPatched&&mo)mo.disconnect()};var bind=function(){var r=sc();if(r&&!bound){bound=true;r.addEventListener('scroll',function(){try{window.dispatchEvent(new Event('scroll'))}catch(e){}},{passive:true});r.addEventListener('scrollend',function(){try{window.dispatchEvent(new Event('scrollend'))}catch(e){}},{passive:true});if(pending!==null){var p=pending;pending=null;try{r.scrollTo(p)}catch(e){}}}maybeStop()};var patchEl=function(el){if(!el||el.__sbySamsungScrollPatched)return;el.__sbySamsungScrollPatched=true;try{Object.defineProperty(el,'scrollTop',{configurable:true,get:function(){var r=sc();return r?r.scrollTop:0},set:function(v){var r=sc();if(r)r.scrollTop=v;else pending={top:v,left:0}}});Object.defineProperty(el,'scrollLeft',{configurable:true,get:function(){var r=sc();return r?r.scrollLeft:0},set:function(v){var r=sc();if(r)r.scrollLeft=v}});Object.defineProperty(el,'scrollHeight',{configurable:true,get:function(){var r=sc();return r?r.scrollHeight:0}})}catch(e){}maybeStop()};try{Object.defineProperty(window,'scrollY',{configurable:true,get:function(){var r=sc();return r?r.scrollTop:0}});Object.defineProperty(window,'pageYOffset',{configurable:true,get:function(){var r=sc();return r?r.scrollTop:0}});Object.defineProperty(window,'scrollX',{configurable:true,get:function(){var r=sc();return r?r.scrollLeft:0}});Object.defineProperty(window,'pageXOffset',{configurable:true,get:function(){var r=sc();return r?r.scrollLeft:0}})}catch(e){}patchEl(document.documentElement);var nativeScrollBy=window.scrollBy.bind(window);window.scrollBy=function(a,b){var r=sc();if(!r)return nativeScrollBy(a,b);return b===undefined?r.scrollBy(a):r.scrollBy(a,b)};var nativeScrollTo=window.scrollTo.bind(window);window.scrollTo=function(a,b){var r=sc();if(!r){pending=(a&&typeof a==='object')?a:{top:(typeof b==='number'?b:0),left:(typeof a==='number'?a:0)};return}return b===undefined?r.scrollTo(a):r.scrollTo(a,b)};mo=new MutationObserver(function(){bind();patchEl(document.body)});mo.observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',function(){bind();patchEl(document.body)});bind()})()}}catch(e){}
 </script>
 <style>
 html:not(#__sby) .station-chain-scroll{touch-action:pan-y}
+</style>
+<style>
+html.is-samsung-browser:not(#__sby){overflow:hidden;overscroll-behavior:none;scrollbar-gutter:auto}
+html.is-samsung-browser:not(#__sby) body{overflow:hidden;height:100vh;height:100dvh;scrollbar-gutter:auto}
+html.is-samsung-browser:not(#__sby) #root{height:100vh;height:100dvh;overflow-y:auto;overflow-x:clip;scroll-snap-type:y mandatory;scroll-padding-top:calc(16px + var(--safe-area-inset-top, 0px));scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:auto}
+html.is-samsung-browser:not(#__sby) #root::-webkit-scrollbar{width:0;height:0;display:none}
+html.is-samsung-browser.sby-station-scrolling:not(#__sby) #root,html.is-samsung-browser.sby-preload:not(#__sby) #root{scroll-snap-type:none}
+@media (orientation: landscape){html.is-samsung-browser:not(#__sby) #root{scroll-snap-type:none;scroll-padding-top:0}}
 </style>
 </head>
 <body>
