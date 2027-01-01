@@ -2923,8 +2923,8 @@ html:not(#__sby) #sby-stasiun-floating .sby-card-icon,html:not(#__sby) #sby-stas
 html.sby-page-gradient body::before{transform:translateZ(0)}
 </style>
 <style>
-html.sby-page-gradient[data-sby-page-gradient]:not(#__sby){background-size:100% 100vh;background-size:100% 100lvh;background-position:top left}
-html.sby-page-gradient[data-sby-page-gradient]:not(#__sby) body::before{inset:auto;top:0;left:0;right:0;height:100vh;height:100lvh}
+html.sby-page-gradient[data-sby-page-gradient]:not(#__sby){background-size:100% 100vh;background-size:100% 100lvh;background-size:100% max(100lvh,100dvh);background-position:top left}
+html.sby-page-gradient[data-sby-page-gradient]:not(#__sby) body::before{inset:auto;top:0;left:0;right:0;height:100vh;height:100lvh;height:max(100lvh,100dvh)}
 </style>
 <style>
 html.dark:not(#__sby) #floating-actions #fab-actions-group .theme-toggle-floating,html[data-theme="dark"]:not(#__sby) #floating-actions #fab-actions-group .theme-toggle-floating{background:#FFC308;color:#0F172A}
@@ -11976,7 +11976,7 @@ var iv=setInterval(function(){
     if(!colors.length)return null;
     var w=window.innerWidth||document.documentElement.clientWidth||1;
     var h=window.__sbyLvhPx||0;
-    if(!h){ try{ var _d=document.createElement('div'); _d.style.cssText='position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none'; document.body.appendChild(_d); h=_d.offsetHeight||0; _d.remove(); if(h) window.__sbyLvhPx=h; }catch(e){} }
+    if(!h){ try{ var _d=document.createElement('div'); _d.style.cssText='position:fixed;top:0;left:0;width:1px;height:100lvh;height:max(100lvh,100dvh);visibility:hidden;pointer-events:none'; document.body.appendChild(_d); h=_d.offsetHeight||0; _d.remove(); if(h) window.__sbyLvhPx=h; }catch(e){} }
     if(!h) h=window.innerHeight||document.documentElement.clientHeight||1;
     var t=((x/w)+(y/h))/2;
     if(t<0)t=0;
@@ -12250,6 +12250,6 @@ try{
   if(window.visualViewport){ window.visualViewport.addEventListener('resize',_sbyBarGateKick); window.visualViewport.addEventListener('scroll',_sbyBarGateKick); }
 }catch(e){}
 </script>
-<script>try{window.addEventListener('orientationchange',function(){window.__sbyLvhPx=0;});}catch(e){}</script>
+<script>try{window.addEventListener('orientationchange',function(){window.__sbyLvhPx=0;});window.addEventListener('resize',function(){window.__sbyLvhPx=0;});}catch(e){}</script>
 </body>
 </html>
