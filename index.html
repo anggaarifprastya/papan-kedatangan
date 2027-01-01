@@ -2952,6 +2952,12 @@ html:not(#__sby) #floating-actions #btn-scroll-pilih{background:#50757D;color:#F
 <style>
 @media (orientation:portrait) and (max-width:639px){html:not(#__sby) .sby-header-gapeka-block{margin-top:min(68.4px,calc(var(--sby-frame-h)/2 - 231.35px))}}
 </style>
+<style>
+html.is-samsung-browser:not(#__sby) #btn-exit-pwa{display:none}
+</style>
+<script>
+try{if(/SamsungBrowser\//.test(navigator.userAgent||''))document.documentElement.classList.add('is-samsung-browser')}catch(e){}
+</script>
 </head>
 <body>
 <script>
