@@ -5208,14 +5208,14 @@ var _isAll=false; try{ _isAll=(typeof p100ResolveSel==='function'?p100ResolveSel
     }
     function p100SentinelHtml(shown, total){
       if(shown>=total) return '<div class="p100-sentinel p100-done" aria-live="polite"><span class="p100-sentinel-line">Semua '+total+' kereta sudah ditampilkan</span></div>';
-      return '<div class="p100-sentinel" aria-live="polite"><span class="p100-sentinel-line"><span class="p100-dot" aria-hidden="true"></span><span class="p100-sentinel-text">Menampilkan '+shown+' dari '+total+' kereta &bull; Geser ke bawah untuk memuat sisanya</span></span></div>';
+      return '<div class="p100-sentinel" aria-live="polite"><span class="p100-sentinel-line"><span class="p100-dot" aria-hidden="true"></span><span class="p100-sentinel-text">Sudah dimuat sampai '+shown+' dari '+total+' kereta &bull; Geser ke bawah untuk memuat sisanya</span></span></div>';
     }
     function p100UpdateSentinel(){
       var s=document.querySelector('.p100-sentinel'); if(!s) return;
       var txt=document.querySelector('.p100-sentinel-text');
-      var _shownS=Math.max(0,feed.rendered-(feed.start||0));
+      var _shownS=Math.max(0,feed.rendered||0);
       if(feed.rendered>=feed.total){ s.className='p100-sentinel p100-done'; s.innerHTML='<span class="p100-sentinel-line">Semua '+feed.total+' kereta sudah ditampilkan</span>'; }
-      else if(txt){ txt.textContent='Menampilkan '+_shownS+' dari '+feed.total+' kereta \u2022 Geser ke bawah untuk memuat sisanya'; }
+      else if(txt){ txt.textContent='Sudah dimuat sampai '+_shownS+' dari '+feed.total+' kereta \u2022 Geser ke bawah untuk memuat sisanya'; }
     }
     function p100LoadMore(){
       if(feed.loading) return;
@@ -5257,7 +5257,7 @@ var _isAll=false; try{ _isAll=(typeof p100ResolveSel==='function'?p100ResolveSel
       }catch(e){}
     }
     function p100SpacerHtml(h){ return '<div class="p100-top-spacer" aria-hidden="true" style="height:'+Math.max(0,Math.round(h||0))+'px"></div>'; }
-    function p100WindowHtml(start,end){ return (start>0?p100SpacerHtml(feed._spacerH):'')+(feed.rows||[]).slice(start,end).map(p100RowHtml).join('')+p100SentinelHtml(end>=feed.total?feed.total:end-start,feed.total); }
+    function p100WindowHtml(start,end){ return (start>0?p100SpacerHtml(feed._spacerH):'')+(feed.rows||[]).slice(start,end).map(p100RowHtml).join('')+p100SentinelHtml(end>=feed.total?feed.total:end,feed.total); }
     function p100ResetWindowTop(){
       feed.start=0; feed._spacerH=0; feed.rendered=Math.min(P100_INITIAL,feed.total);
       listEl.innerHTML=p100WindowHtml(0,feed.rendered);
@@ -5347,8 +5347,21 @@ var _isAll=false; try{ _isAll=(typeof p100ResolveSel==='function'?p100ResolveSel
     var p100CtxBaseNoGate=p100Station+'|'+p100Search+'|'+regionIdP100;
     var p100PrevCtxBaseNoGate=feed._ctxBaseNoGate;
     var p100FilterTransition=(typeof p100PrevStatus==='string'&&typeof p100PrevCat==='string'&&p100PrevCtxBaseNoGate===p100CtxBaseNoGate&&(p100PrevStatus!==_statusKey||p100PrevCat!==_catKey||p100PrevDur!==p100DurKey||p100PrevCtxBase!==p100CtxBase));
+    var p100RowsChanged=false;
     try{
-      if(p100FilterTransition){
+      var _oldRowsT=feed.rows||[];
+      if(_oldRowsT.length!==rows.length) p100RowsChanged=true;
+      else{
+        for(var _riT=0;_riT<rows.length;_riT++){
+          var _orT=_oldRowsT[_riT], _nrT=rows[_riT];
+          if(!_orT||!_nrT||(_orT.id+'|'+_orT.name+'|'+_orT.route)!==(_nrT.id+'|'+_nrT.name+'|'+_nrT.route)){ p100RowsChanged=true; break; }
+        }
+      }
+    }catch(e){ p100RowsChanged=false; }
+    var p100TimeTransition=(typeof p100PrevStatus==='string'&&typeof p100PrevCat==='string'&&p100PrevCtxBaseNoGate===p100CtxBaseNoGate&&p100PrevStatus===_statusKey&&p100PrevCat===_catKey&&p100PrevDur===p100DurKey&&p100PrevCtxBase===p100CtxBase&&feed.ctx===p100Ctx&&p100RowsChanged);
+    var p100AnchorTransition=(p100FilterTransition||p100TimeTransition);
+    try{
+      if(p100AnchorTransition){
         var _oldEls=listEl.querySelectorAll('.train-row');
         var _lrA=listEl.getBoundingClientRect();
         var _visA=[];
@@ -5470,7 +5483,7 @@ var _isAll=false; try{ _isAll=(typeof p100ResolveSel==='function'?p100ResolveSel
       }
     }catch(e){ p100Anchor=null; p100Bottom=false; p100Top=false; }
     feed._statusKey=_statusKey; feed._catKey=_catKey; feed._ctxBase=p100CtxBase; feed._ctxBaseNoGate=p100CtxBaseNoGate; feed._durKey=p100DurKey;
-    var p100KeepWindow=(!p100Anchor&&!p100Top&&!p100Bottom&&!p100FilterTransition&&p100PrevStatus===_statusKey&&p100PrevCat===_catKey&&p100PrevDur===p100DurKey&&p100PrevCtxBase===p100CtxBase&&feed.ctx===p100Ctx&&(feed.start||0)>0&&feed.start<rows.length);
+    var p100KeepWindow=(!p100Anchor&&!p100Top&&!p100Bottom&&!p100AnchorTransition&&p100PrevStatus===_statusKey&&p100PrevCat===_catKey&&p100PrevDur===p100DurKey&&p100PrevCtxBase===p100CtxBase&&feed.ctx===p100Ctx&&(feed.start||0)>0&&feed.start<rows.length);
     var p100SameData = (feed.sig===p100Sig && listEl.querySelector('.train-row'));
     if(p100SameData){
 
@@ -5491,7 +5504,7 @@ var _isAll=false; try{ _isAll=(typeof p100ResolveSel==='function'?p100ResolveSel
       if(!feed.topObserver && (feed.start||0)>0) p100EnsureTopObserver();
     } else {
       feed.rows=rows; feed.total=rows.length;
-      var p100Reset = (feed.ctx!==p100Ctx || !listEl.querySelector('.train-row') || (p100FilterTransition&&!p100Anchor&&!p100Bottom&&!p100Top));
+      var p100Reset = (feed.ctx!==p100Ctx || !listEl.querySelector('.train-row') || (p100AnchorTransition&&!p100Anchor&&!p100Bottom&&!p100Top));
       feed.ctx=p100Ctx; feed.sig=p100Sig;
       if(p100Reset){ feed.rendered=Math.min(P100_INITIAL, rows.length); }
       else { feed.rendered=Math.min(Math.max(feed.rendered, P100_INITIAL), rows.length); }
@@ -9366,7 +9379,14 @@ try{
             if(visRatio < 0.75) belowCount++;
           }
         }
-        var notRendered = total - rows.length;
+        var renderedEnd = rows.length;
+        try{
+          var feedHint = window.__p100Feed;
+          if(feedHint && typeof feedHint.rendered === 'number') renderedEnd = feedHint.rendered;
+        }catch(e){}
+        if(renderedEnd < 0) renderedEnd = 0;
+        if(renderedEnd > total) renderedEnd = total;
+        var notRendered = total - renderedEnd;
         if(notRendered < 0) notRendered = 0;
         remaining = belowCount + notRendered;
         if(remaining <= 0){
