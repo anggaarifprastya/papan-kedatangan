@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="id" class="sby-preload">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
 (function(){
   var palettes=[
@@ -33,12 +35,14 @@
   var last=-1;
   try{var lr=localStorage.getItem('sbyPageGradientLast');var on=['venetian-evening','lagoon-pearl',null,'peacock-feather','sunset-view'];var ln=/^\d+$/.test(lr||'')?on[+lr]:lr;for(var li=0;li<palettes.length;li++)if(palettes[li][0]===ln)last=li;}catch(e){}
   applyGradient(pickGradient(last));
+  function gradH(){try{var root=document.documentElement;var h=Math.max(window.innerHeight||0,(window.visualViewport?window.visualViewport.height+(window.visualViewport.offsetTop||0):0));var d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;width:1px;height:100lvh;height:var(--sby-grad-h,max(100lvh,100dvh));visibility:hidden;pointer-events:none';root.appendChild(d);h=Math.max(h,d.offsetHeight||0);d.remove();var fs=false;try{fs=window.matchMedia('(display-mode: fullscreen)').matches||window.matchMedia('(display-mode: standalone)').matches;}catch(e){}if(fs&&window.screen){var sw=window.screen.width||0,sh=window.screen.height||0;h=Math.max(h,window.innerWidth<=window.innerHeight?Math.max(sw,sh):Math.min(sw,sh));}if(h>0){root.style.setProperty('--sby-grad-h',h+'px');window.__sbyGradH=h;window.__sbyLvhPx=0;if(window.__sbyPaintGradientPositions)window.__sbyPaintGradientPositions();}}catch(e){}}
+  gradH();window.addEventListener('resize',gradH);window.addEventListener('orientationchange',gradH);window.addEventListener('pageshow',gradH);if(window.visualViewport)window.visualViewport.addEventListener('resize',gradH);
 })();
 </script>
 <style>
-html.sby-page-gradient[data-sby-page-gradient]:not(#__sby){background-image:var(--sby-page-gradient);background-attachment:fixed;background-repeat:no-repeat;background-size:100% 100%}
+html.sby-page-gradient[data-sby-page-gradient]:not(#__sby){background-image:var(--sby-page-gradient);background-attachment:fixed;background-repeat:no-repeat;background-size:100% var(--sby-grad-h,100%)}
 html.sby-page-gradient[data-sby-page-gradient]:not(#__sby) body{background-color:transparent;background-image:none}
-html.sby-page-gradient[data-sby-page-gradient]:not(#__sby) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--sby-page-gradient)}
+html.sby-page-gradient[data-sby-page-gradient]:not(#__sby) body::before{content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:var(--sby-grad-h,100lvh);z-index:-1;pointer-events:none;background-image:var(--sby-page-gradient)}
 </style>
 <script>(function(){
 var active=false,raf=0,lastY=null,still=0,moved=false,targetY=null,callbacks=[];
@@ -2494,13 +2498,13 @@ html:not(#__sby) #pilih-stasiun .station-chain-wrap{flex:1 1 auto;min-height:0;o
 })();
 </script>
 
-  <meta charset="UTF-8">
+  
 
   
   
   
   
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  
 
   <meta name="color-scheme" content="light only">
   <meta name="supported-color-schemes" content="light only">
@@ -2923,8 +2927,8 @@ html:not(#__sby) #sby-stasiun-floating .sby-card-icon,html:not(#__sby) #sby-stas
 html.sby-page-gradient body::before{transform:translateZ(0)}
 </style>
 <style>
-html.sby-page-gradient[data-sby-page-gradient]:not(#__sby){background-size:100% 100vh;background-size:100% 100lvh;background-size:100% max(100lvh,100dvh);background-position:top left}
-html.sby-page-gradient[data-sby-page-gradient]:not(#__sby) body::before{inset:auto;top:0;left:0;right:0;height:100vh;height:100lvh;height:max(100lvh,100dvh)}
+html.sby-page-gradient[data-sby-page-gradient]:not(#__sby){background-size:100% 100vh;background-size:100% 100lvh;background-size:100% max(100lvh,100dvh);background-size:100% var(--sby-grad-h,max(100lvh,100dvh));background-position:top left}
+html.sby-page-gradient[data-sby-page-gradient]:not(#__sby) body::before{inset:auto;top:0;left:0;right:0;height:100vh;height:100lvh;height:max(100lvh,100dvh);height:var(--sby-grad-h,max(100lvh,100dvh))}
 </style>
 <style>
 html.dark:not(#__sby) #floating-actions #fab-actions-group .theme-toggle-floating,html[data-theme="dark"]:not(#__sby) #floating-actions #fab-actions-group .theme-toggle-floating{background:#FFC308;color:#0F172A}
@@ -11976,7 +11980,7 @@ var iv=setInterval(function(){
     if(!colors.length)return null;
     var w=window.innerWidth||document.documentElement.clientWidth||1;
     var h=window.__sbyLvhPx||0;
-    if(!h){ try{ var _d=document.createElement('div'); _d.style.cssText='position:fixed;top:0;left:0;width:1px;height:100lvh;height:max(100lvh,100dvh);visibility:hidden;pointer-events:none'; document.body.appendChild(_d); h=_d.offsetHeight||0; _d.remove(); if(h) window.__sbyLvhPx=h; }catch(e){} }
+    if(!h){ try{ var _d=document.createElement('div'); _d.style.cssText='position:fixed;top:0;left:0;width:1px;height:100lvh;height:var(--sby-grad-h,max(100lvh,100dvh));visibility:hidden;pointer-events:none'; document.body.appendChild(_d); h=_d.offsetHeight||0; _d.remove(); if(h) window.__sbyLvhPx=h; }catch(e){} }
     if(!h) h=window.innerHeight||document.documentElement.clientHeight||1;
     var t=((x/w)+(y/h))/2;
     if(t<0)t=0;
